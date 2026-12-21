@@ -7,3 +7,6 @@ coverage/
 *.wav
 *.webm
 *.mp3
+
+!vocal-ah-a.mp3
+!vocal-ah-c.mp3

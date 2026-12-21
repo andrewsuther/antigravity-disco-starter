@@ -49,3 +49,12 @@ export function applyBatch(state, actions, options){
  for(const action of actions){const result=applyAction(draft,action,options);if(!result.ok)return result;messages.push(result.message);}
  Object.assign(state,draft);return {ok:true,message:messages.join(' ')};
 }
+
+/** Identify a request about the captured melody, not a generic change to keys or tempo. */
+export function vocalIntent(raw){
+ const text=String(raw).toLowerCase().replace(/[’']/g,'');
+ if(!/\b(?:hum(?:med|ming)?|hook|melody|take|recording|notes)\b/.test(text)||!/(?:\bvocal(?:s)?\b|\bvoice\b|\bvowel\b|\bsinging\b|\bsing\b|\bsung\b|\blyrics?\b)/.test(text))return null;
+ if(/\b(?:lyrics?|words|clone|impersonate|convert|original voice|same voice|my voice|actual recording|raw recording|vocal remover|remove vocals)\b/.test(text))return 'conversion';
+ if(/\b(?:and|then)\s+(?:add|remove|mute|drop|make|set|change|switch|turn|speed|slow|keep)\b/.test(text))return 'compound';
+ return 'sample';
+}

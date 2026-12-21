@@ -16,9 +16,10 @@ Listen for the spoken arrangement changes and the sung notes that become a synth
 
 1. Click **Play groove**. It starts at 122 BPM on a D minor tonic, with a starter Dm7/F progression (not a transcription of Google's complete arrangement).
 2. Try **Darker chords, keep the bass**, then **Make them an organ**, or switch to **Stadium sunset**. Direct edits take effect at the next bar without restarting the groove.
-3. In a supported browser, click **Listen: talk or hum**, allow the mic and leave a short pause after each thought or phrase. You can also use **Hands-free hum** without speech recognition, or type an edit. **Download WAV** exports four bars of the current arrangement.
+3. In a supported browser, click **Listen: talk or hum**, allow the mic and leave a short pause after each thought or phrase. You can also use **Hands-free hum** without speech recognition, or type an edit. **Download 4-bar WAV** exports the current arrangement. **Export a loop or stem** offers separately aligned files or a ZIP stem pack.
+4. For a real sung performance, use **Record or import a real vocal take**. This private, in-tab take is separate from the pitch-only Hum and sampled Vocal chop modes. Program kick, snare, hats and swing under **Program drums and swing**, or use a studio prompt.
 
-[Performance controls and optional free-tier Gemini Helium setup](PERFORMANCE.md), including manual instructions and a coding-agent prompt. The public app needs no shared key. Eligible desktop Chrome users can also opt into an on-device composer. Neither a Chrome model nor a physical microphone is guaranteed on every device.
+[Prompting framework](PROMPTING.md) · [Creator use-case and coverage map](CREATOR_COVERAGE.md) · [Performance controls and optional free-tier Gemini Helium setup](PERFORMANCE.md), including manual instructions and a coding-agent prompt. The public app needs no shared key. Eligible desktop Chrome users can also opt into an on-device composer. Neither a Chrome model nor a physical microphone is guaranteed on every device.
 
 ## Local Development
 
@@ -57,6 +58,8 @@ actions.mjs   Shared validator and independent state updates
 sound.mjs     Web Audio instruments and routing
 pitch.mjs     Local pitch detection and grid quantization
 wav.mjs       WAV encoding
+zip.mjs       Local stem pack archive
+vocal-capture.mjs  Local PCM recording fallback
 chords.mjs    Supported chord voicings
 ```
 

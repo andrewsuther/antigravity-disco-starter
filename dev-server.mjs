@@ -2,8 +2,8 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import {heliumBridge} from './model-bridge.mjs';
-const types = {html:'text/html',css:'text/css',mjs:'text/javascript'};
-const files = new Set(['index.html','studio.css','main.mjs','actions.mjs','chords.mjs','pitch.mjs','sound.mjs','wav.mjs','performance.mjs','phrasing.mjs','scene.mjs','composer.mjs']);
+const types = {html:'text/html',css:'text/css',mjs:'text/javascript',mp3:'audio/mpeg'};
+const files = new Set(['index.html','studio.css','main.mjs','actions.mjs','chords.mjs','pitch.mjs','sound.mjs','wav.mjs','zip.mjs','performance.mjs','phrasing.mjs','scene.mjs','composer.mjs','prompting.mjs','vocal-capture.mjs','vocal-ah-a.mp3','vocal-ah-c.mp3']);
 const host='localhost';
 const port = Number(process.env.PORT || 4173);
 if (!Number.isInteger(port) || port<1024 || port>65535) throw new Error('Set PORT to an integer from 1024 to 65535.');

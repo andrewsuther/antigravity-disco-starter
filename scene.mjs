@@ -52,7 +52,7 @@ export function geometry(scene,phase,pulse,density=1){
 export function drawScene(ctx,w,h,state,phase,pulse){
  const pal=[...(colors[state.palette]||colors.neon)];if(state.visualStyle){const c=state.visualStyle.rgb;pal[1]=`rgb(${c.join(',')})`;pal[3]=`rgb(${c.map(v=>Math.round(140+v*.45)).join(',')})`;} const bg=ctx.createRadialGradient(w*.5,h*.48,3,w*.5,h*.48,Math.max(w,h)*.6);
  bg.addColorStop(0,'#2f1b4a');bg.addColorStop(.57,'#161329');bg.addColorStop(1,'#080914');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- const lines=geometry(state.scene,phase*(state.visualStyle?.motion??1),pulse,state.density).sort((a,b)=>(b.a[2]+b.b[2])-(a.a[2]+a.b[2]));
+ const lines=geometry(state.scene,phase*(state.cameraMotion??1)*(state.visualStyle?.motion??1),pulse,state.density).sort((a,b)=>(b.a[2]+b.b[2])-(a.a[2]+a.b[2]));
  for(const line of lines){const a=project(line.a,w,h),b=project(line.b,w,h);if(!a||!b)continue;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.globalAlpha=line.alpha;ctx.strokeStyle=pal[line.color];ctx.lineWidth=line.width;ctx.stroke();}
  ctx.globalAlpha=1;
 }
