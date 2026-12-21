@@ -1,4 +1,4 @@
-# Antigravity Disco Starter
+# Éffervescence
 
 ## Inspiration: Google's original video
 
