@@ -1,0 +1,8 @@
+{
+  "name": "antigravity-disco-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {"start": "node dev-server.mjs", "test": "node --test"}
+}

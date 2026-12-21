@@ -1,0 +1,59 @@
+import { CH } from './chords.mjs';
+
+const layers = {drums:'Drums',bass:'Bass',keys:'Keys',perc:'Tambourine',melody:'Hook'};
+const patches = {keys:['electric piano','organ','pad'],bass:['octave','warm','acid'],melody:['pluck','bell','saw']};
+const palettes = ['neon','ice','sunset'];
+const int = (n,min,max) => Number.isInteger(n) && n>=min && n<=max;
+const fail = error => ({ok:false,error});
+const done = message => ({ok:true,message});
+const own = (object,key) => typeof key==='string' && Object.hasOwn(object,key);
+const shape = (x,...keys) => Object.keys(x).length===keys.length && keys.every(k=>Object.hasOwn(x,k));
+const record = value => value !== null && typeof value==='object' && !Array.isArray(value);
+
+export const createState = () => ({bpm:122,prog:['Dm7','F'],keys:'electric piano',bass:'octave',lead:'pluck',palette:'neon',enabled:{drums:true,bass:true,keys:true,perc:false,melody:false},hook:[],pending:null});
+
+export function commitPendingHook(state){
+  if (!state.pending) return false;
+  state.hook=state.pending; state.pending=null; state.enabled.melody=true;
+  return true;
+}
+
+// Input is a candidate JSON object. Never evaluate code or accept a path, URL, or command here.
+export function applyAction(state, action, {running=false}={}) {
+  if (!record(action) || !Object.hasOwn(action,'type')) return fail('Expected a studio action.');
+  switch(action.type){
+    case 'tempo.set':
+      if(!shape(action,'type','bpm') || !int(action.bpm,65,170)) return fail('Use a tempo from 65 to 170 BPM.');
+      state.bpm=action.bpm;
+      return done(`Tempo set to ${action.bpm} BPM.`);
+    case 'harmony.set':
+      if(!shape(action,'type','chords') || !Array.isArray(action.chords) || action.chords.length!==2 || !own(CH,action.chords[0]) || !own(CH,action.chords[1])) return fail('Choose two supported chords.');
+      state.prog=action.chords.slice();
+      return done(`Progression: ${state.prog.join(' / ')}.`);
+    case 'layer.set':
+      if(!shape(action,'type','layer','enabled') || !own(layers,action.layer) || typeof action.enabled!=='boolean') return fail('Choose a supported layer and an on/off state.');
+      state.enabled[action.layer]=action.enabled;
+      return done(`${layers[action.layer]} ${action.enabled?'on':'muted'}.`);
+    case 'patch.set':
+      if(!shape(action,'type','layer','patch') || !own(patches,action.layer) || !patches[action.layer].includes(action.patch)) return fail('Choose a patch defined for that layer.');
+      state[action.layer==='melody'?'lead':action.layer]=action.patch; state.enabled[action.layer]=true;
+      return done(`${layers[action.layer]}: ${action.patch}.`);
+    case 'visual.palette':
+      if(!shape(action,'type','palette') || !palettes.includes(action.palette)) return fail('Choose neon, ice or sunset.');
+      state.palette=action.palette;
+      return done(`Tunnel palette: ${action.palette}.`);
+    case 'hook.replace': {
+      if(!shape(action,'type','notes') || !Array.isArray(action.notes) || !int(action.notes.length,1,64)) return fail('Send 1–64 timed hook notes.');
+      let previous=-1;
+      const notes=[];
+      for(const note of action.notes){
+        if(!record(note) || !shape(note,'at','n','len') || !int(note.at,0,63) || note.at<=previous || !int(note.n,40,88) || !int(note.len,1,64-note.at)) return fail('Hook notes need increasing 16th-note positions, playable pitch, and duration inside the loop.');
+        notes.push({at:note.at,n:note.n,len:note.len}); previous=note.at;
+      }
+      state.pending=notes;
+      if(!running) commitPendingHook(state);
+      return done(`${notes.length} hook note${notes.length===1?'':'s'} ${running?'queued for the next four-bar loop':'ready to play'}.`);
+    }
+    default: return fail('That studio action is not supported.');
+  }
+}
