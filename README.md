@@ -15,10 +15,10 @@ Listen for the spoken arrangement changes and the sung notes that become a synth
 ## Try the studio
 
 1. Click **Play groove**. It starts at 122 BPM on a D minor tonic, with a starter Dm7/F progression (not a transcription of Google's complete arrangement).
-2. With the beat running, try **Add tambourine**, **Keys organ**, or **Tunnel ice**. Try typing `Am7 to C` or `set tempo to 126`. The transport keeps running and the **Studio events** panel shows what changed.
-3. Put on headphones. Click **Hum a hook**, allow microphone access for this site, hum a few separate clear notes, then click **Finish hum**. The app estimates one pitch at a time and places it on its sixteenth-note grid. It applies the pattern at the next four-bar loop. **Download WAV** exports the current four-bar arrangement plus a short tail, not the whole performance.
+2. Try **Darker chords, keep the bass**, then **Make them an organ**, or switch to **Stadium sunset**. Direct edits take effect at the next bar without restarting the groove.
+3. In a supported browser, click **Listen: talk or hum**, allow the mic and leave a short pause after each thought or phrase. You can also use **Hands-free hum** without speech recognition, or type an edit. **Download WAV** exports four bars of the current arrangement.
 
-**Microphone:** the hum path analyzes audio locally, does not store the recording, and stops the mic when the attempt finishes. The separate optional **Speak a command** button uses browser speech recognition if available. That service may send audio off-device and only forwards text to the preset command parser. It's not Gemini. Browser speech service and physical Mac microphones weren't verified for this starter; use typed commands if needed. No first-party cloud mic path is wired in.
+[Performance controls and optional free-tier Gemini Helium setup](PERFORMANCE.md), including manual instructions and a coding-agent prompt. The public app needs no shared key. Eligible desktop Chrome users can also opt into an on-device composer. Neither a Chrome model nor a physical microphone is guaranteed on every device.
 
 ## Local Development
 
@@ -37,12 +37,14 @@ GitHub Actions runs `npm test` and stages the static app on pull requests. When 
 
 ## Build the missing parts
 
+[Release evidence and update rules: 21 loops across three personas](RELEASE_GATE.md).
+
 | Area | Working now | Still to build |
 |---|---|---|
-| Music and timing | Four-bar Web Audio engine, live instrument and harmony changes, local loop-level hook insertion, WAV export | Richer live edits and instrumentation without losing the beat |
-| Speech and singing | Typed actions; optional browser transcript path; local single-note hum-to-synth | Verify how Antigravity Voice mode behaves and build a supported app-specific, hands-free speech/hum bridge if needed |
-| Visuals | Beat-clock-driven 2D tunnel with live palette changes | Real 3D scene with live, bounded visual controls |
-| Agent | Shared action validator and queue, with no cloud dependency | Antigravity + Helium editing workflow and, separately, an authorized runtime voice adapter |
+| Music and timing | Web Audio, next-bar edits, original model-generated scores via the action contract, timed hummed hooks, WAV export | More instruments, arrangement forms, and production controls |
+| Speech and singing | Opt-in on-device English speech where supported; local sustained-pitch detection and independent hands-free hum | Validate real microphones, language packs, and speech/hum separation on more devices |
+| Visuals | Beat-synced 3D tunnel, stadium and orbit with custom lighting and motion | More scene geometry and individually editable visual objects |
+| Agent | Optional Chrome on-device composer and a localhost Helium adapter | Verify live provider quality/latency on an eligible account and device; no claim of Google demo parity |
 
 1. Install [Antigravity Desktop](https://antigravity.google/download/) and open this folder as a **local** project. Sign in and choose [Gemini Helium](https://antigravity.google/docs/models.md) in a local conversation. Google lists it on the free personal plan. If available for the account, try [Start Voice mode](https://antigravity.google/docs/voice-mode/) in that local conversation. That streams mic audio to Google and speaks to the coding agent; it is not a verified API into this app and is not assumed to be the demo's mic wiring.
 2. Open [the build plan](BUILD.md). Start with **Milestone 1** and paste its prompt into your local Helium conversation. Keep the deterministic engine running; don't hand the audio clock to a model.
@@ -50,7 +52,7 @@ GitHub Actions runs `npm test` and stages the static app on pull requests. When 
 
 ```text
 index.html    Studio controls, event panel
-main.mjs      Browser inputs, clock, capture lifecycle, 2D visual rendering, dispatch
+main.mjs      Browser inputs, clock, capture lifecycle, model routing, dispatch
 actions.mjs   Shared validator and independent state updates
 sound.mjs     Web Audio instruments and routing
 pitch.mjs     Local pitch detection and grid quantization

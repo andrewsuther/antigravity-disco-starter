@@ -1,13 +1,17 @@
 // Only serves this app's explicit allowlist, and only on the local machine.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import {heliumBridge} from './model-bridge.mjs';
 const types = {html:'text/html',css:'text/css',mjs:'text/javascript'};
-const files = new Set(['index.html','studio.css','main.mjs','actions.mjs','chords.mjs','pitch.mjs','sound.mjs','wav.mjs']);
+const files = new Set(['index.html','studio.css','main.mjs','actions.mjs','chords.mjs','pitch.mjs','sound.mjs','wav.mjs','performance.mjs','phrasing.mjs','scene.mjs','composer.mjs']);
 const host='localhost';
 const port = Number(process.env.PORT || 4173);
 if (!Number.isInteger(port) || port<1024 || port>65535) throw new Error('Set PORT to an integer from 1024 to 65535.');
+const origin=`http://${host}:${port}`;
+const composer=heliumBridge({key:process.env.EFFERVESCENCE_HELIUM_KEY});
 const server=createServer(async (req,res)=>{
   const path=req.url?.split('?')[0];
+  if(path==='/api/composer'&&req.headers.host===`${host}:${port}`)return composer(req,res,origin);
   const relative=path==='/'?'index.html':path?.slice(1);
   if(!files.has(relative) || !['GET','HEAD'].includes(req.method)){res.writeHead(404).end('Not found');return;}
   try{

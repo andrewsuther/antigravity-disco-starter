@@ -1,23 +1,32 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Disco Jam Studio</title>
+<title>Éffervescence</title>
 <link rel="stylesheet" href="./studio.css">
 
 <main>
-<p class="eyebrow">Éffervescence · browser studio</p>
-<h1>Disco Jam Studio</h1><p>Start a groove, change the band while it plays, and turn a hummed hook into a synth line.</p>
-<div class="hero"><canvas id="visual" role="img" aria-label="A glowing tunnel that moves with the groove"></canvas><div class="hud" aria-hidden="true"><span id="meter">READY</span><span id="chord">Dm7 / F</span><span id="position">01 · 01</span></div></div>
-<div class="transport"><button id="play" class="primary" aria-pressed="false">Play groove</button><button id="export">Download WAV</button><label for="tempo">BPM <input id="tempo" type="number" min="65" max="170" value="122" inputmode="numeric"></label></div>
+<p class="eyebrow">Live music studio · no account needed</p>
+<h1>Éffervescence</h1><p>Talk to the band, hum a synth hook, and move the room in 3D without stopping the groove.</p>
+<div class="status-slot"><div id="status" class="status" role="status" aria-live="polite">Loading studio. If this message stays, open the app from a server rather than a downloaded file.</div></div>
+<div class="hero"><canvas id="visual" role="img" aria-label="Tunnel three-dimensional scene"></canvas><div class="hud" aria-hidden="true"><span id="meter">READY</span><span id="chord">Dm7 / F</span><span id="position">01 · 01</span><span id="scene">TUNNEL</span></div></div>
+<div class="transport"><button id="play" class="primary" aria-pressed="false">Play groove</button><button id="export" aria-describedby="export-note">Download 4-bar WAV</button><label for="tempo">BPM <input id="tempo" type="number" min="65" max="170" value="122" inputmode="numeric"></label></div>
+<p id="export-note" class="transport-note">Exports four bars of the current groove, not a recording.</p>
+<label class="scene-detail" for="scene-detail">Scene detail <select id="scene-detail"><option value="0.5">Light</option><option value="1" selected>Standard</option><option value="1.5">Dense</option><option id="scene-custom" hidden>Custom</option></select></label>
 <div class="twocol">
-<section><h2>The band</h2><div class="layers" id="layers"></div><p id="patches"></p><button id="hum" aria-pressed="false">Hum a hook</button><p>Use headphones. Hum a few clear notes, then tap <strong>Finish hum</strong> to add the hook on the next loop. Mic audio for humming is processed on this device.</p></section>
-<section><h2>Change the groove</h2><button id="voice" aria-pressed="false">Speak a command</button>
-<form id="command" class="command"><label for="request" class="visually-hidden">Music command</label><input id="request" placeholder="Make the keys an organ" autocomplete="off"><button>Apply</button></form>
+<section><h2>The band</h2><div class="layers" id="layers"></div><p id="patches"></p><button id="hum" aria-pressed="false">Hum manually</button> <button id="auto-hum" aria-pressed="false">Hands-free hum</button><p>Use headphones. For manual capture, hum a few steady notes, then tap <strong>Finish hum</strong>. The synth hook starts at the next four-bar loop.</p></section>
+<section><h2>Change the groove</h2><button id="voice" aria-pressed="false">Listen: talk or hum</button>
+<p id="command-help">Try a shortcut below, or type your own edit. Use a composer for wider creative requests.</p>
 <div class="examples" id="examples" aria-label="Try a command"></div>
-<p>Recognizes a small set of music commands, not open-ended AI. Your browser may send spoken commands to its speech service. You can also type or dictate into the text box and press Apply.</p></section>
+<form id="command" class="command"><label for="request" class="visually-hidden">Music command</label><input id="request" aria-describedby="command-help" placeholder="Darker chords, keep the bass" autocomplete="off"><button>Apply</button></form>
+<div class="composer-controls">
+<button id="local-composer" hidden>Enable on-device composer</button>
+<button id="helium-composer" hidden>Enable local Helium bridge</button>
+<button id="direct-composer" hidden>Use direct controls</button>
+<p id="composer-mode">Direct controls: defined music and scene edits.</p><p class="fine"><a href="https://github.com/andrewsuther/effervescence#readme">Studio setup on GitHub</a></p>
 </div>
-<div id="status" class="status" role="status" aria-live="polite">The studio is loading. If this message stays, open the demo in a full browser tab and reload with JavaScript enabled.</div>
-<section class="event-panel"><h2>Studio events</h2><p>Typed controls and local pitch detection use the same edit path a future live adapter will use.</p><ol id="events" aria-label="Recent studio edits"></ol></section>
-<details><summary>All commands and troubleshooting</summary><p class="fine">Try “tunnel ice”, “add drums”, “mute bass”, “add tambourine”, “make the keys an organ”, “swap organ for electric piano”, “make the bass warm”, “change the melody to a pluck”, “set tempo to 122”, “slow down”, “Dm7 to F”, “Am7 to C”, “play”, or “stop”. Layers update on upcoming beats; the hummed hook takes over at the next four-bar loop. WAV saves four bars of the current arrangement, not a recording of your whole jam. Keep the tab open while playing. If the microphone is blocked, open the demo in its own browser tab, allow microphone access for this site, and try again. You can still play and type commands without the mic. This independent recreation does not use Gemini Helium or Lyria.</p></details>
+<p>On supported browsers, one click enables private on-device speech and hands-free humming. The browser may first download an English language pack. No mic opens until you opt in. Typing, Hands-free hum and Hum manually still work without speech support.</p></section>
+</div>
+<section class="event-panel"><h2>Studio events</h2><p>Music edits land at the next bar. Standalone scene edits can land on the next beat. Recent edits appear here.</p><ol id="events" aria-label="Recent studio edits"></ol></section>
+<details><summary>Commands, microphone and WAV</summary><p class="fine">Try “make the chords darker, keep the bass”, then “make them an organ”. Try “add tambourine and switch to stadium sunset”, “Am7 to C”, or “slow down”. Scene choices are tunnel, stadium and orbit. Direct controls use a defined vocabulary. Optional composers interpret wider creative prompts and generate edits, not new code or vocals. For hands-free pitch tracking, hum clearly, then pause. The speech model takes priority over pitch when it recognizes a supported command. The mic switches off when you leave the tab or listen for 10 minutes. Audio stays on-device. WAV exports four bars of the arrangement, not the microphone or a recording of the whole jam.</p></details>
 </main>
 <script type="module" src="./main.mjs"></script>
 </html>
