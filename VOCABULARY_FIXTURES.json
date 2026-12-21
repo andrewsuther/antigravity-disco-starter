@@ -1,0 +1,236 @@
+[
+  {
+    "id": "VX01",
+    "term": "Warm",
+    "axis": "Tone",
+    "listen_for": "Rounder, less sharp",
+    "audition": "Soften the selected tone's hard edge without piling on low mids.",
+    "acceptance": "At matched level, less harsh-band energy or a rounder attack; reject if bass masking grows and listeners only hear a duller mix.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX02",
+    "term": "Bright",
+    "axis": "Tone",
+    "listen_for": "More light on the sound",
+    "audition": "Open the upper partials of the chosen sound, without lengthening its tail.",
+    "acceptance": "More upper-band energy in the target stem; same note events and tail length; listeners distinguish it from gritty or louder.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX03",
+    "term": "Dark",
+    "axis": "Tone",
+    "listen_for": "Less shine, more shadow",
+    "audition": "Tame upper harmonics in the chosen part before changing any chords.",
+    "acceptance": "Reduced upper-band energy, similar level and unchanged harmony; listeners distinguish it from sad.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX04",
+    "term": "Soft",
+    "axis": "Tone",
+    "listen_for": "A gentler touch",
+    "audition": "Ease velocity or transient attack on the named part; for “soft overall,” also audition a level change as a separate option.",
+    "acceptance": "For the touch version, lower transient peak relative to sustained body at matched level; other stems unchanged.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX05",
+    "term": "Crisp",
+    "axis": "Tone",
+    "listen_for": "Sharper edges you can pick out",
+    "audition": "Give hits a clearer front and reduce blur between them.",
+    "acceptance": "Higher early-to-late transient ratio or shorter overlap; no clipping and no unrelated high-shelf change.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX06",
+    "term": "Gritty",
+    "axis": "Tone",
+    "listen_for": "A little roughness in the sound",
+    "audition": "Add bounded saturation or rough texture to the selected stem in parallel.",
+    "acceptance": "New upper harmonics relative to dry sample, matched level, no clipping; pitched content and other stems retained.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX07",
+    "term": "Tense",
+    "axis": "Harmony",
+    "listen_for": "Feels like it needs to go somewhere",
+    "audition": "Try a more suspended or unstable backing under the fixed melody.",
+    "acceptance": "A target span has unresolved tones or deferred resolution; vocal notes and placement unchanged; listener hears greater pull.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX08",
+    "term": "Settled",
+    "axis": "Harmony",
+    "listen_for": "Feels like it has landed",
+    "audition": "Resolve a sustained tension tone or put firm bass support under the destination.",
+    "acceptance": "Resolve at the named spot, with no unrelated reharmony; listener hears arrival rather than merely a volume drop.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX09",
+    "term": "Hopeful",
+    "axis": "Harmony",
+    "listen_for": "A lift without losing the feeling",
+    "audition": "Try an upward inner voice or brighter harmonic support without automatically switching to major.",
+    "acceptance": "Changed backing events, same tune; must beat baseline for perceived lift in a pairwise test on the fixture.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX10",
+    "term": "Sad",
+    "axis": "Harmony",
+    "listen_for": "More ache in the same tune",
+    "audition": "Try a softer landing, descending inner line, or restrained darker harmony; don't just put a filter on the mix.",
+    "acceptance": "Backing changes on the target phrase while melody and pace remain; compare emotional read by ear, not by counting minor chords.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX11",
+    "term": "Floating",
+    "axis": "Harmony",
+    "listen_for": "Hangs in the air a bit longer",
+    "audition": "Use shared notes and delay a hard arrival.",
+    "acceptance": "More shared tones or delayed cadence, unchanged tempo and source timing; no reverb required.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX12",
+    "term": "Bouncy",
+    "axis": "Groove",
+    "listen_for": "Makes you nod between the hits",
+    "audition": "Try a syncopated bass/drum response with stronger alternation of hit and gap.",
+    "acceptance": "Changed offbeat/accent pattern under the same pulse; protected kick/snare anchors stay put where marked.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX13",
+    "term": "Laid-back",
+    "axis": "Groove",
+    "listen_for": "Sits a little behind the beat",
+    "audition": "Move selected support hits slightly behind the anchor instead of lowering BPM.",
+    "acceptance": "Positive onset offsets relative to fixed kick/click within a bounded range; no vocal or master tempo change.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX14",
+    "term": "Driving",
+    "axis": "Groove",
+    "listen_for": "Keeps pulling you forward",
+    "audition": "Strengthen pulse accents or add forward-moving subdivisions in an unlocked lane.",
+    "acceptance": "More consistent directed pulse accents or subdivisions at fixed BPM; user hears motion, not simply speed or level.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX15",
+    "term": "Swinging",
+    "axis": "Groove",
+    "listen_for": "The in-between hits lean long-short",
+    "audition": "Adjust subdivision timing on the named rhythmic layer.",
+    "acceptance": "Measured offbeat timing moves toward long-short on the chosen subdivision; anchor beats and excluded layers unchanged.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX16",
+    "term": "Tight",
+    "axis": "Groove",
+    "listen_for": "The parts land together",
+    "audition": "Reduce unwanted onset spread between selected layers without flattening intentional accents.",
+    "acceptance": "Reduced onset error relative to the chosen anchor, and desired groove/velocity rankings retained.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX17",
+    "term": "Spacious",
+    "axis": "Space",
+    "listen_for": "More room around the lead",
+    "audition": "In a busy arrangement, try rests or move competing notes away from the lead. If room sound is more plausible, compare it separately.",
+    "acceptance": "For the space-by-arrangement version, fewer competing note attacks during phrases; dry vocal and wet level unchanged.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX18",
+    "term": "Close",
+    "axis": "Space",
+    "listen_for": "The singer feels nearer",
+    "audition": "Reduce wet tail or early-room level on the lead instead of raising the whole mix.",
+    "acceptance": "Higher direct-to-wet ratio at matched level; waveform of the underlying dry take unchanged.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX19",
+    "term": "Wide",
+    "axis": "Space",
+    "listen_for": "Spreads left and right",
+    "audition": "Spread supporting parts using position or separate performances; keep the lead centered if protected.",
+    "acceptance": "Greater stereo side energy in the affected bands at comparable level; mono check, no lead shift.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX20",
+    "term": "Airy",
+    "axis": "Space",
+    "listen_for": "Light space above the sound",
+    "audition": "Offer light upper texture or a less crowded high register on the selected backing; if tone is meant, audition that as an alternative.",
+    "acceptance": "More upper-register space or a softer high texture, with no harshness jump or blanket reverb; listener distinguishes from bright.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX21",
+    "term": "Dreamy",
+    "axis": "Space",
+    "listen_for": "A soft trail behind the notes",
+    "audition": "Try diffuse short trails on chosen backing without masking the dry words; alternate slow harmonic motion where tail would muddy the mix.",
+    "acceptance": "In the trail variant, changed decay on the selected stem and intact word intelligibility; model must show which route it used.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX22",
+    "term": "Build",
+    "axis": "Energy/Form",
+    "listen_for": "Feels like we're going somewhere bigger",
+    "audition": "Raise density, register or intensity across the named span, then carry or release at the boundary.",
+    "acceptance": "Several staged changes across that span and a clear boundary, not a one-step master volume change.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX23",
+    "term": "Lift",
+    "axis": "Energy/Form",
+    "listen_for": "The next part opens up",
+    "audition": "Create contrast into the target section by widening register or changing what enters, at the same overall level.",
+    "acceptance": "Target entrance differs in note register or part density while preceding bars and dry take remain protected.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX24",
+    "term": "Punchy",
+    "axis": "Energy/Form",
+    "listen_for": "The hits have more impact",
+    "audition": "Put more weight on the important attacks without raising the track as a whole.",
+    "acceptance": "Higher target transient-to-body ratio or stronger accent contrast at matched excerpt level; no clipping.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX25",
+    "term": "Sparse",
+    "axis": "Energy/Form",
+    "listen_for": "Fewer things happening at once",
+    "audition": "Remove or thin lower-priority events while keeping the song's anchor.",
+    "acceptance": "Lower event density or simultaneous foreground count in the target section, anchor events unchanged.",
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "VX26",
+    "term": "Big",
+    "axis": "Energy/Form",
+    "listen_for": "More players or more weight when it lands",
+    "audition": "Audition added register or layered entrances that serve the moment, rather than a louder master.",
+    "acceptance": "Greater target-section register/density with reasonable masking and comparable loudness; unrelated sections unchanged.",
+    "status": "Proposed; not tested"
+  }
+]

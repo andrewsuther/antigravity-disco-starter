@@ -1,0 +1,80 @@
+[
+  {
+    "id": "NX01",
+    "scenario": "Opens it with no music and no idea",
+    "acceptance": "An example plays with no microphone or theory choices; can try one fitting change.",
+    "related": [
+      "S01"
+    ],
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "NX02",
+    "scenario": "Says \u201cMake it feel like it opens up\u201d",
+    "acceptance": "A validated local musical change plays without demanding vocabulary; preserved fields stay put. Two materially different readings get real contrasting renders.",
+    "related": [
+      "X30",
+      "MB11"
+    ],
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "NX03",
+    "scenario": "Chooses \u201cMore room\u201d after listening",
+    "acceptance": "Original and previews are aligned, comparable in level, distinctly playable, and audition writes no project edits. Keep commits only the chosen diff.",
+    "related": [
+      "X19",
+      "X30",
+      "MB24"
+    ],
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "NX04",
+    "scenario": "Wonders what changed",
+    "acceptance": "One short optional explanation is grounded in the actual render; opening or skipping it changes no music and doesn't block the next turn.",
+    "related": [
+      "MB24"
+    ],
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "NX05",
+    "scenario": "Says \u201cGood, a little less\u201d after choosing",
+    "acceptance": "Attenuates the last selected dimension toward the prior value, keeps the interpretation, and leaves protected take, unrelated lanes and master unchanged. \u201cNice\u201d causes no write.",
+    "related": [
+      "X30",
+      "MB08"
+    ],
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "NX06",
+    "scenario": "Says \u201cYou changed the wrong part,\u201d then changes direction before the new preview is ready",
+    "acceptance": "Original/undo is exact; stale options are dropped. With a genuine ambiguity, asks one listenable question rather than guessing or demanding an effect name.",
+    "related": [
+      "R04",
+      "MB24"
+    ],
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "NX07",
+    "scenario": "Says \u201cMake a beat that follows me\u201d while model or analysis is unavailable",
+    "acceptance": "No false \u201cready,\u201d no drum-toggle stand-in, current track keeps playing; tell the user what still works and offer an optional example.",
+    "related": [
+      "MB04"
+    ],
+    "status": "Proposed; not tested"
+  },
+  {
+    "id": "NX08",
+    "scenario": "Uses the example without a mic or supplementary audio-only instruction",
+    "acceptance": "Keyboard/touch replay and plain-text option descriptions work; no permission prompt outside an explicit recording choice; the descriptions don't claim equivalence to hearing the audio.",
+    "related": [
+      "S01",
+      "MB24"
+    ],
+    "status": "Proposed; not tested"
+  }
+]

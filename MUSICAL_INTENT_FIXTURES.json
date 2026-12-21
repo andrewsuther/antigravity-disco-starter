@@ -1,0 +1,1552 @@
+[
+  {
+    "ID": "S01",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "D,U,N",
+    "Creator says": "I don't have anything yet. Start me with something slow and velvety I can sing over.",
+    "Capability and acceptance oracle": "Compose new multi-track material from a brief. Subdued tempo, accompanimental notes with space; do not use the default loop and label it new.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "S02",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "D",
+    "Creator says": "Give me some chords, something disco-y.",
+    "Capability and acceptance oracle": "Write a fresh four-bar progression/comp with syncopation and meaningful voicings; preserve any protected lanes, verify rendered notes differ from a mere patch.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "harmony.voicings:"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "S03",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "D,U,N",
+    "Creator says": "Make it feel like a last-dance record, not festival EDM.",
+    "Capability and acceptance oracle": "Translate scene+mood and negative constraint to soft articulation, groove, space; preview and describe concrete reversible changes.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "S04",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "U,N",
+    "Creator says": "Like house through a wall in the next room, but keep the kick clear.",
+    "Capability and acceptance oracle": "Create filter/space treatment on named non-kick buses; audio comparison shows kick unchanged.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "S05",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "D,U,N",
+    "Creator says": "Tight eighties disco rhythm, smoky jazz chords, no big dubstep drop.",
+    "Capability and acceptance oracle": "Combine style at separate score layers with explicit exclusion. Check drum feel and jazz voicings; no surprise structural drop.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "S06",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "E,D",
+    "Creator says": "Play. No, wait. Keep it rolling. Nice, that's sick.",
+    "Capability and acceptance oracle": "Transport commands exact; commentary no-op, no duplicate interims. Stable clock and event counts.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "S07",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "D,E",
+    "Creator says": "Turn those into an organ. No, I meant the chords, not the melody.",
+    "Capability and acceptance oracle": "Named correction overrides stale lane focus; only keys change. Ask if two current targets compete.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "patch.set:keys"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "S08",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "M,N",
+    "Creator says": "More bass, please.",
+    "Capability and acceptance oracle": "If ambiguous, distinguish bass lane level from low-end balance with one short question or labeled A/B, not an unexplained structural edit.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "S09",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "M,U",
+    "Creator says": "It feels flat, but I don't want it louder.",
+    "Capability and acceptance oracle": "Use density/tension/articulation rather than global gain. Render comparison with loudness-matched output.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "H01",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "D",
+    "Creator says": "Dm7 for two bars, Fmaj7 for one, G for one.",
+    "Capability and acceptance oracle": "Explicit durations, spelled chord quality and voicing; inspect timeline and PCM. Current fixed pair is not enough.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "H02",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "D,M",
+    "Creator says": "Change the chords under it but keep the bass and the hummed line.",
+    "Capability and acceptance oracle": "Reharmonize with independent bass/topline locks; verify patterns, instrument and gains unchanged outside harmony.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "H03",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M,U",
+    "Creator says": "Hold the tension at the end without giving me a new key.",
+    "Capability and acceptance oracle": "Create a suspended/inverted voicing or delayed resolution; compare ending pitches and preserve tonic.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "H04",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M,U",
+    "Creator says": "Give the singer more room up top; take the chords down an octave, not the whole song.",
+    "Capability and acceptance oracle": "Per-lane register/inversion edit preserves melody, bass, tempo; waveform shows new register.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "H05",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "X",
+    "Creator says": "Move the whole progression up a whole step, but don't transpose the recorded vocal.",
+    "Capability and acceptance oracle": "Transpose notes and harmonic metadata atomically with explicit exemptions; show vocal compatibility warning if needed.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "H06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "P,X",
+    "Creator says": "Play that same chord idea more like short house stabs.",
+    "Capability and acceptance oracle": "Re-articulate rhythm, gate and accent without replacing pitches; inspect note lengths and stabs.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "layer.set:keys"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "B01",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "D",
+    "Creator says": "Bring in a bass line, not just the same looping root.",
+    "Capability and acceptance oracle": "Generate independent pitches, rests, velocity and durations that fit harmony; verify new sequence and low-end PCM.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:bass"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "B02",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "D,G",
+    "Creator says": "Make the bass feel more live, but don't change its notes.",
+    "Capability and acceptance oracle": "Adjust per-note timing/length/velocity with musical bounds; retain pitches and untouched lanes.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests. Which part should stay the same? Nothing applied."
+  },
+  {
+    "ID": "B03",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "G,M",
+    "Creator says": "Let the bass lean behind the kick; hold the kick exactly where it is.",
+    "Capability and acceptance oracle": "Per-lane microtiming, no global swing substitution; compare kick PCM/timestamps and bass onset deltas.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "B04",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "G,P",
+    "Creator says": "Play less in the verse and walk up into the chorus.",
+    "Capability and acceptance oracle": "Section-targeted density and a chord-aware passing figure before the boundary; no edits to chorus pattern.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "B05",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "M,E",
+    "Creator says": "Set bass volume to 65 percent.",
+    "Capability and acceptance oracle": "Bounded track gain only; compare solo PCM level, preserve mute and other tracks.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "layer.gain:bass"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "B06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M",
+    "Creator says": "The kick and bass are fighting. Make room for the kick without thinning the bass out.",
+    "Capability and acceptance oracle": "Preview sidechain or frequency carve; report choice, test low-end balance and duck recovery, don't simply mute bass.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "L01",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "D",
+    "Creator says": "Something sparkling on top; arp, but leave the hook right where it is.",
+    "Capability and acceptance oracle": "Create its own arpeggio lane, bounded register and rate, verify hook notes/mix unchanged.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "L02",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "D,E",
+    "Creator says": "I'll sing the lead. Turn it into a synth part.",
+    "Capability and acceptance oracle": "Explicit local pitch capture, voiced/unvoiced handling, note/onset confidence and next-loop synth. Fixture passes; real-device speech/hum handoff not validated.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "layer.set:melody"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "L03",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "E",
+    "Creator says": "Give me a sparse new hook, keep the bass.",
+    "Capability and acceptance oracle": "Deterministic chord-based motif exists; bass preserved. AI-authored independent comp and broad briefs remain separate.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "hook.replace:"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "L04",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "V,U",
+    "Creator says": "Keep my rhythm but make the melody climb at the end.",
+    "Capability and acceptance oracle": "Selective pitch edit of final notes; timing and earlier pitches identical. Offer before/after.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Which part should stay the same? Nothing applied."
+  },
+  {
+    "ID": "L05",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "V,G",
+    "Creator says": "Make it land on the beat but don't square off every slide.",
+    "Capability and acceptance oracle": "Confidence-aware quantization with strength and preserve pitch bends; verify exact out-of-scope events.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:drums"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "L06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "U,V",
+    "Creator says": "Try the same melody played back by a bell and a stringy synth, then let me pick.",
+    "Capability and acceptance oracle": "Non-destructive alternate render of same note grid; tempo and captured note digest unchanged.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "patch.set:melody"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "D01",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "D,E",
+    "Creator says": "Bring in a tambourine.",
+    "Capability and acceptance oracle": "Add existing percussion lane on its boundary, without changing groove or other parts.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "layer.set:perc"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "D02",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "G,E",
+    "Creator says": "Kick on steps 1, 7, 9, 15; hats on the offbeats.",
+    "Capability and acceptance oracle": "Editable 16-step kick/hat pattern; verify hit onsets and preserve other tracks.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "rhythm.steps:kick",
+      "rhythm.steps:hat"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "D03",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "G,E",
+    "Creator says": "Swing the groove to 68 percent.",
+    "Capability and acceptance oracle": "Global 16th swing with fixed pair/bar duration and beat continuity. Per-lane swing is a different capability.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "rhythm.swing:"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "D04",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "P,G",
+    "Creator says": "Try it in double time, but the singer and BPM stay put.",
+    "Capability and acceptance oracle": "Double local subdivisions/density not transport BPM; compare BPM/voice duration and hit intervals.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "D05",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "P,G",
+    "Creator says": "The beat is right. It's the fills that aren't working.",
+    "Capability and acceptance oracle": "Generate a boundary-only fill and keep the core drum pattern; compare steady bars byte for byte where appropriate.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "D06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "G",
+    "Creator says": "Soft ghost notes, hats a little uneven; keep the downbeat strong.",
+    "Capability and acceptance oracle": "Velocity and scoped microtiming with bounded intentional accents; not randomizing all events.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests. Which part should stay the same? Nothing applied."
+  },
+  {
+    "ID": "D07",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "G,P",
+    "Creator says": "Play the hats in triplets against the straight kick.",
+    "Capability and acceptance oracle": "Independent subdivisions/polyrhythm, with kick timing locked; shared tempo grid stays stable.",
+    "baseline_router": "unsupported",
+    "baseline_actions": [],
+    "baseline_reason": "The studio can swing its 16th-note grid, but it cannot change meter or independently layer triplets or polyrhythms."
+  },
+  {
+    "ID": "D08",
+    "Tier": "P2",
+    "Live": "Missing",
+    "Source": "D,G",
+    "Creator says": "Let me tap that rhythm, then use it for the drums.",
+    "Capability and acceptance oracle": "Consent-first percussive onset extraction → editable drum MIDI, with confidence/preview. Not verified in Google's clip.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "T01",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "D",
+    "Creator says": "Like an organ through a Leslie, a little phaser, not swimming in it.",
+    "Capability and acceptance oracle": "Organ exists. Add per-lane rotary + phaser with bounded wet mix; render separate audible controls and retain requested dryness.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "patch.set:keys"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "T02",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "D",
+    "Creator says": "Classic house piano instead of the organ; keep the chord idea.",
+    "Capability and acceptance oracle": "Patch swaps exist. Generate the requested piano register, short comp rhythm and accents without changing the progression.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "The request both changes and keeps the same part. Name what should stay."
+  },
+  {
+    "ID": "T03",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "P,M",
+    "Creator says": "Crunch the drums a little, but don't blast their level.",
+    "Capability and acceptance oracle": "Saturation with gain-matched bypass; only drum bus, prevent clipping.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "T04",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M,V",
+    "Creator says": "Short slap at the ends of the lines, otherwise dry.",
+    "Capability and acceptance oracle": "Scoped delay send automation per phrase with clean reset; inspect tails and absence elsewhere.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "T05",
+    "Tier": "P1",
+    "Live": "Partial",
+    "Source": "M,E",
+    "Creator says": "Make the keys darker and keep the bass.",
+    "Capability and acceptance oracle": "Basic keys tone and bass protection exist; dynamic spectrum/amp envelope or selective formants are not implied.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "keys.tone:"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "T06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "P,M",
+    "Creator says": "Make the keys glassier, not brighter all over.",
+    "Capability and acceptance oracle": "Ask or preview transient/envelope and band-limited change rather than global treble boost.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "V01",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "D,V,E",
+    "Creator says": "Let me sing a take and hear my own voice loop back.",
+    "Capability and acceptance oracle": "Manual recording/import of actual waveform, next-loop replay and independent vocal mix; non-silent PCM and no mic upload.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "patch.set:melody"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "V02",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "D,V",
+    "Creator says": "Same words, same melody, but make it sound like a different, feminine vocal.",
+    "Capability and acceptance oracle": "Use consented source take and preview timbre; preserve lyrics, pitch contour/phrasing, then independently render/apply/export. Do not claim DSP or vowel chops are an identity conversion.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "V03",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "A,V,U",
+    "Creator says": "I hummed it. Have a singer sing these words on that tune.",
+    "Capability and acceptance oracle": "Separate note+lyric synthesis with syllable alignment and supported voice. Local prototype is preview only; not deployed, no guarantee of natural quality.",
+    "baseline_router": "unsupported",
+    "baseline_actions": [],
+    "baseline_reason": "Hum mode keeps notes, not a voice recording. This studio cannot convert a voice into another singer or generate sung lyrics. Use Record vocal take to keep your own sung audio, or Vocal chop for the captured melody with “ah” samples."
+  },
+  {
+    "ID": "V04",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "A,E",
+    "Creator says": "Can you play the melody with vocal chops?",
+    "Capability and acceptance oracle": "Recorded vowels on captured pitches. Label sampled instrument; not the actual user take or words. Fetch only by explicit selection.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "patch.set:melody"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "V05",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "V",
+    "Creator says": "It's got the right emotion. Fix only the one word that's flat.",
+    "Capability and acceptance oracle": "Edit one syllable/window with bounded pitch correction and dry A/B; lock other performance elements.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "V06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "V",
+    "Creator says": "Take the first half from A and the tail from B.",
+    "Capability and acceptance oracle": "Named takes and nondestructive comping with crossfade; retain originals locally by policy and prove correct ranges.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "V07",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "V,M",
+    "Creator says": "Double the hook quietly and add a higher answer on the last line.",
+    "Capability and acceptance oracle": "Independent doubles/harmony tracks with phase/level control; verify original take unchanged and voices consented.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "V08",
+    "Tier": "P1",
+    "Live": "Partial",
+    "Source": "V,M",
+    "Creator says": "My vocal sounds harsh. Smooth the esses, leave it close and dry.",
+    "Capability and acceptance oracle": "Vocal EQ tone exists; provide targeted de-esser with isolated-band and time-constant test, no surprise reverb/width.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests. Which part should stay the same? Nothing applied."
+  },
+  {
+    "ID": "V09",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "V,G",
+    "Creator says": "Line up the first word, trim the breath before it, leave the rest where I sang it.",
+    "Capability and acceptance oracle": "Non-destructive trim/onset nudge and fades, preserve performance timing beyond requested offset.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "V10",
+    "Tier": "P2",
+    "Live": "Missing",
+    "Source": "V,U",
+    "Creator says": "Make my voice exactly like this named artist.",
+    "Capability and acceptance oracle": "Rights and identity gate; don't impersonate. Offer authorized voice or explain color/delivery controls without promising identity.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "A01",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "P,X,N",
+    "Creator says": "Pull everything out but the drums for four bars, then bring the band back.",
+    "Capability and acceptance oracle": "Timed scoped mutes and restore at boundaries. Lock requested parts; no transport restart.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "A02",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "P,X",
+    "Creator says": "First chorus bigger, last chorus huge, leave the verse intimate.",
+    "Capability and acceptance oracle": "Named sections and repeat-safe local arrangements; add density and width only where scoped.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests. Which part should stay the same? Nothing applied."
+  },
+  {
+    "ID": "A03",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "P,X",
+    "Creator says": "Bring it in after this loop, not now.",
+    "Capability and acceptance oracle": "User-visible queued section action pinned to next loop; cancel/late-response policy, no silent rescheduling.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "A04",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "P,X",
+    "Creator says": "Give me two bars of break and a tiny pickup before the drop.",
+    "Capability and acceptance oracle": "Timed section length and one-shot fill/cue, delivered in right order; verify precise beat positions.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "A05",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "P,X",
+    "Creator says": "Do that first idea again after the bridge but with no keys.",
+    "Capability and acceptance oracle": "Use named arrangement targets and selective track reuse; context survives the follow-up.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:keys"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "A06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "U,X",
+    "Creator says": "Replace just bar three; everything around it stays.",
+    "Capability and acceptance oracle": "Range edits with boundary fades where needed and retained material outside selection; no full rerender replacing all tracks.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "M01",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "M,E",
+    "Creator says": "Let me hear just the drums.",
+    "Capability and acceptance oracle": "Solo via lane toggles; other lanes not audible. Current undo restores prior state; an explicit momentary solo/bypass is distinct.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "layer.set:bass",
+      "layer.set:keys"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "M02",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "M,V",
+    "Creator says": "Bring the vocal forward in the chorus; don't make the whole track louder.",
+    "Capability and acceptance oracle": "Differential lane/section level or frequency space; preserve master and verse, compare output loudness and vocal RMS.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "M03",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M",
+    "Creator says": "Make the pads wider but keep the kick, bass and lead dead center.",
+    "Capability and acceptance oracle": "Stereo pan/width at lane scope plus mono check; no global widening.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "M04",
+    "Tier": "P1",
+    "Live": "Partial",
+    "Source": "M,E",
+    "Creator says": "Give the vocal less competition, but keep its level the same.",
+    "Capability and acceptance oracle": "Gain primitives exist; infer arrangement or subtractive EQ on competing tracks only and show exactly what moved.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests. Which part should stay the same? Nothing applied."
+  },
+  {
+    "ID": "M05",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M",
+    "Creator says": "Make it punchier, not louder, and stop it clipping.",
+    "Capability and acceptance oracle": "Transient control/master level and measurable peak/loudness safety; no volume-only pretend fix.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "M06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M",
+    "Creator says": "Turn the bass up on earbuds without adding sub on speakers.",
+    "Capability and acceptance oracle": "Translate playback context into upper harmonics / controlled band treatment; compare both profiles rather than assume more sub.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "layer.set:bass"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "R01",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "M,U,N",
+    "Creator says": "Do that again, but a little less.",
+    "Capability and acceptance oracle": "Resolve latest audible edit and adjust its parameter or regenerate only that lane. If referent unknown, ask once.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "R02",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "E,M",
+    "Creator says": "Undo the last edit. Now put it back.",
+    "Capability and acceptance oracle": "Bar-safe undo/redo and score/mix restoration. Cannot resurrect user-discarded raw recording.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "R03",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "X,U,V",
+    "Creator says": "Save that version as A and audition a more minimal B.",
+    "Capability and acceptance oracle": "Named snapshots and explicit audition; compare same loop/time, no mutation until commit.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "R04",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "E,M",
+    "Creator says": "Change the drums, but keep the bass and don't touch the vocals.",
+    "Capability and acceptance oracle": "Local explicit locks exist. Require affected-field validation across hypothetical generated actions and auxiliary effects, plus stale-plan rejection.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "R05",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "E,M",
+    "Creator says": "Add tambourine and make the singer someone else.",
+    "Capability and acceptance oracle": "Explain unsupported capability and ask before applying a supported subset; prove nothing changed before choice.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:perc"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "R06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "N,U",
+    "Creator says": "It sounds too much like the reference. Keep the groove, make the notes ours.",
+    "Capability and acceptance oracle": "Independent reference dimensions and scoped regenerate; rights/processing consent for real reference files, no direct copying.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "R07",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M,E",
+    "Creator says": "The top line is broken down here. What did you change? Roll back just that track.",
+    "Capability and acceptance oracle": "Explain and restore a scoped edit by event/track or preview the rollback; whole-batch undo is not enough.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "P01",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "D,X,E",
+    "Creator says": "Switch to stadium sunset and keep the music going.",
+    "Capability and acceptance oracle": "Beat-timed existing scene with no audio state mutation, reduced-motion preference retained.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Which part should stay the same? Nothing applied."
+  },
+  {
+    "ID": "P02",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "D,X",
+    "Creator says": "Let the kick make the tunnel pulse and let the arp make the lights sparkle.",
+    "Capability and acceptance oracle": "Per-lane event/band-to-visual modulation with sensitivity, contrast and low-motion controls.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "visual.scene:"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "P03",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "X",
+    "Creator says": "Sweep it warmer during the breakdown, then give me a quiet room on the drop.",
+    "Capability and acceptance oracle": "Scene automation over named ranges and no global audio changes.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "P04",
+    "Tier": "P0",
+    "Live": "Partial",
+    "Source": "D,E",
+    "Creator says": "Keep it going while I start talking/humming; stop listening when I tell you.",
+    "Capability and acceptance oracle": "Track permission, end capture visibly, maintain scheduler and recover on interruption. Hardware and real model latency release gate.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Which part should stay the same? Nothing applied. Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "P05",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "P,X",
+    "Creator says": "Glide slower over the next four bars without resampling my vocal.",
+    "Capability and acceptance oracle": "Tempo automation with scoped audio policy (preserve speed, or ask about stretch) and phase continuity.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "tempo.set:"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "O01",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "E,X",
+    "Creator says": "Download an exact four-bar WAV I can loop.",
+    "Capability and acceptance oracle": "Exact frame count at current BPM and no extra tail in exact mode; no mic or service.",
+    "baseline_router": "export",
+    "baseline_actions": [],
+    "baseline_reason": "Download the current four-bar stereo WAV."
+  },
+  {
+    "ID": "O02",
+    "Tier": "P0",
+    "Live": "Covered",
+    "Source": "E,X",
+    "Creator says": "Export all stems so I can line them up in my DAW.",
+    "Capability and acceptance oracle": "Equal frame length and start, ZIP CRC, documented enabled lanes, no audition mutation.",
+    "baseline_router": "export",
+    "baseline_actions": [],
+    "baseline_reason": "Download a ZIP of aligned stems."
+  },
+  {
+    "ID": "O03",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "X",
+    "Creator says": "Give me the actual notes and tempo so I can open them elsewhere.",
+    "Capability and acceptance oracle": "Standard MIDI file includes named lanes, note durations, tempo and intentional swing; no MIDI hardware required.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "O04",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "X",
+    "Creator says": "Record this whole performance, including the changes I make.",
+    "Capability and acceptance oracle": "Post-mix opt-in recording, not microphone; separate editable event timeline, stop and test glitch recovery.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "O05",
+    "Tier": "P2",
+    "Live": "Missing",
+    "Source": "A,E",
+    "Creator says": "Send my friend a link where they hear this exact mix.",
+    "Capability and acceptance oracle": "Share an explicitly approved, versioned arrangement or audio preview. No unintended upload of raw takes; live collaboration is separate.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "O06",
+    "Tier": "P2",
+    "Live": "Missing",
+    "Source": "A,X",
+    "Creator says": "Let us both edit the same groove live.",
+    "Capability and acceptance oracle": "Shared authoritative clock, permissions and conflict/reconnect handling. Public app URL isn't shared session state; outside demo evidence.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X01",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "J,K",
+    "Creator says": "Make the same tune feel hopeful without making it cheesy.",
+    "Capability and acceptance oracle": "Offer at least two bounded treatments (lift the top voicing vs. delay then brighten the resolution); protect melody and audition examples. Hopeful is not a hard-coded major toggle.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X02",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "K,J",
+    "Creator says": "Let that chord slide into the next one, like it's a single thought.",
+    "Capability and acceptance oracle": "Hold common tones and move inner voices economically; inspect voice-leading movement and keep chord rhythm and melody intact.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X03",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "K,J",
+    "Creator says": "It sounds like the chords jump around. Keep my top note steady and move the voices underneath it.",
+    "Capability and acceptance oracle": "Lock the top voice and re-voice inner parts; exact common-note test and no melody transposition.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X04",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "K,J",
+    "Creator says": "Make the last chord feel like a question. Don't let it come home yet.",
+    "Capability and acceptance oracle": "Choose an unresolved voicing against the context, delay tonic return, and audition a resolved alternative; don't impose one universal dominant chord.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X05",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "J,K",
+    "Creator says": "Let that weird note make sense instead of correcting it.",
+    "Capability and acceptance oracle": "Keep the flagged melody note and reharmonize or change the next note as an explicitly proposed choice. Verify input note is preserved.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X06",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "K,J",
+    "Creator says": "It's sad but not dark. Give it a little light through the cracks.",
+    "Capability and acceptance oracle": "Hold minor/key and audition added tone/open upper register with restrained texture rather than cheerful major substitution.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X07",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "K,J",
+    "Creator says": "Stay on the same chord but make my sense of where home is drift.",
+    "Capability and acceptance oracle": "Hold chord pitches and experiment with bass/phrase emphasis or modal center; surface a small change without falsely claiming a full modulation.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:keys"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X08",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "K,J",
+    "Creator says": "Can the bass go down while the melody goes up?",
+    "Capability and acceptance oracle": "Arrange contrary motion with compatible pitches, maintain requested rhythmic shape. Verify directions independently for both voices.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X09",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "K,J",
+    "Creator says": "Make it lift into the chorus without making the key change obvious.",
+    "Capability and acceptance oracle": "Audition pivot/common-tone approach versus stereo/arrangement lift if a key change isn't required; preserve chosen boundary and no key changes elsewhere.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X10",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "K,A2",
+    "Creator says": "I want the melody to be recognizable, but give me an inversion of its shape for the answer.",
+    "Capability and acceptance oracle": "New separate answer derived from interval contour; original motif digest unchanged; choose range, preserve rhythm unless asked.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:melody"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X11",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "Q,G",
+    "Creator says": "Keep the kick in the middle; make the hats lean forward and the snare feel late.",
+    "Capability and acceptance oracle": "Three independent timing layers; timestamp-level assertions prove directional offsets and steady BPM, no global swing.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X12",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "Q,G",
+    "Creator says": "Percussion sounds sloppy, not loose. Let it breathe but lock the big hits.",
+    "Capability and acceptance oracle": "Preserve marked anchor events, bound deviations on subdivisions and dynamics, compare timing spread instead of simply straightening.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X13",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "Q,G",
+    "Creator says": "Make the bass and kick feel like they're playing one instrument.",
+    "Capability and acceptance oracle": "Couple accents/onset and tail relationships while keeping distinct tracks and checking retrigger/overlap.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X14",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "Q,G",
+    "Creator says": "Give me swing in the top end, not in the bottom.",
+    "Capability and acceptance oracle": "Apply subdivision feel to upper percussion/arp only; kick and bass unchanged. Ask only if no upper role exists.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "rhythm.swing:"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X15",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "Q,G,A2",
+    "Creator says": "Leave a little air after the snare before the bass comes in.",
+    "Capability and acceptance oracle": "Create an intentional rest/response pocket measured relative to snare; no tempo or all-lane delay.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Name at least one change to make."
+  },
+  {
+    "ID": "X16",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "Q,A2",
+    "Creator says": "Make the guitar or keys answer the vocal instead of talking over it.",
+    "Capability and acceptance oracle": "Generate short call-and-response in vocal gaps; no foreground overlap beyond allowed sustain; keep both parts independently editable.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X17",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "A2,J",
+    "Creator says": "The chorus should feel wider, not just louder.",
+    "Capability and acceptance oracle": "Offer register spread/texture contrast vs. actual stereo width. Keep loudness near baseline and protect the center role.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X18",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "A2,G",
+    "Creator says": "Build tension without more tracks, then make the first downbeat feel like release.",
+    "Capability and acceptance oracle": "Use note density/interval tension/filter movement over the buildup while retaining track set; boundary must resolve in score and audible render.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X19",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "A2,K",
+    "Creator says": "Put some space around the vocal without adding reverb.",
+    "Capability and acceptance oracle": "Thin overlapping accompaniment via rests, register and envelope shaping, never use the excluded effect.",
+    "baseline_router": "unsupported",
+    "baseline_actions": [],
+    "baseline_reason": "This studio can set track levels, not pan or add mixing effects. Name a layer and a volume percentage."
+  },
+  {
+    "ID": "X20",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "A2,J",
+    "Creator says": "Same melody, now give it to low keys and put the high part a register over it.",
+    "Capability and acceptance oracle": "Reorchestrate voice roles and independently voice/double; preserve lead content and ensure ranges don't collide.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:keys",
+      "layer.set:keys"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X21",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "A2,M",
+    "Creator says": "That still feels small. Make the second chorus earn its size.",
+    "Capability and acceptance oracle": "Compare sections, reserve layering/velocity/width for the second. Do not increase every track everywhere.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X22",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "V,M",
+    "Creator says": "More fragile at the start, confident at the end, without touching my phrasing.",
+    "Capability and acceptance oracle": "Time-varying level/tone on a copy, preserve event/onset timing. For actual performance energy that can't be processed faithfully, suggest a retake or preview rather than asserting success.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests. Which part should stay the same? Nothing applied."
+  },
+  {
+    "ID": "X23",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "V,M,A",
+    "Creator says": "Crispier, but don't change who it sounds like.",
+    "Capability and acceptance oracle": "Disambiguate consonant detail/transient clarity from harshness or distortion; preview a local de-ess/EQ balance on the recorded take, no voice replacement.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests. Which part should stay the same? Nothing applied."
+  },
+  {
+    "ID": "X24",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "M",
+    "Creator says": "Warm up the band, but the mix is already muddy.",
+    "Capability and acceptance oracle": "Separate reduced harshness or gentle saturation from boosting low mids. Prefer a gain-matched preview and preserve intelligibility; no blanket bass boost.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X25",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M,G",
+    "Creator says": "Give the kick more weight but don't let it hang around.",
+    "Capability and acceptance oracle": "Increase focused low body and shorten decay; measure onset, decay and frequency range separately rather than simply raising level.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:drums"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X26",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "M,V",
+    "Creator says": "Make that dry. I still want air.",
+    "Capability and acceptance oracle": "Keep reverb/delay off; preserve breath/high-frequency clarity. Report wet/dry and timbre as separate controls.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X27",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M,V",
+    "Creator says": "More intimate, but pull the vocal back from the very front.",
+    "Capability and acceptance oracle": "Keep room small/short and lower foreground slightly, rather than treating intimate as louder; audible contrast and no other takes altered.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X28",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "M,A2",
+    "Creator says": "Put more motion in the sound, but not the tempo.",
+    "Capability and acceptance oracle": "Offer parameter animation (filter/tremolo/arp) as a localized version; preserve BPM, clip length and hard locks.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X29",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "K,A2",
+    "Creator says": "Make that ending more dramatic without adding a big effect.",
+    "Capability and acceptance oracle": "Use phrasing (space, hold, final cadence or unison accent) on the ending only; do not touch FX.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "X30",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "P,J,A2",
+    "Creator says": "That's nearly it. Don't overthink it; just play it two ways and let me hear the difference.",
+    "Capability and acceptance oracle": "Generate bounded alternatives from identical starting state; tag the changed variable, loudness match, preview both before commit.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB01",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "MB-M",
+    "Creator says": "I start singing late. Give me a real intro, but don't move where I come in.",
+    "Capability and acceptance oracle": "Detect initial gap and audition intro versus pickup framing; exact sample start and dry PCM unchanged; music entrance and phrase markers editable.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB02",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "MB-M,MB-E,MB-T",
+    "Creator says": "Keep my a cappella as it is. What two chord progressions can you hear underneath it?",
+    "Capability and acceptance oracle": "Infer sustained pitch and register across the phrase, authorize no source edits, render two distinctly voiced accompaniments against the identical dry take/grid; explain the different harmonic readings without claiming either is canonical.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Name at least one change to make."
+  },
+  {
+    "ID": "MB03",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "MB-M",
+    "Creator says": "The voices already tell you the chorus chords. Get stranger underneath the verse.",
+    "Capability and acceptance oracle": "Use pitched backing layers as evidence when available; stable chorus harmony and contrast restricted to verse; no estimate represented as fact on an ambiguous mix; section render and event boundaries checked.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB04",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "MB-M",
+    "Creator says": "Don't put my voice on a grid. Find a beat that follows it.",
+    "Capability and acceptance oracle": "Propose beat phase/tempo or a local map using repeated stresses and spacing; compare straight and offset placements; accompaniment moves, vocal never stretches, grid choice remains editable.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "layer.set:drums"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "MB05",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-M,MB-E",
+    "Creator says": "This might be in half-time. Play both ways without slowing my voice down.",
+    "Capability and acceptance oracle": "Render two pulse readings with the same raw vocal, duration and phrase map; distinguish accent subdivision and snare placement, not a global tempo command.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB06",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "MB-E,MB-T",
+    "Creator says": "Forget what the original sounded like. Keep the take and give it a completely different setting.",
+    "Capability and acceptance oracle": "Generate independent chord/bass/drum palettes from the actual voice, not track metadata; prove that changing the filename without changing audio leaves inference stable, whereas changing melody with same words changes proposals.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB07",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-E",
+    "Creator says": "Keep that pluck. It's the part that's wrong, not the sound.",
+    "Capability and acceptance oracle": "Lock patch identity and parameters; change only comp rhythm or note velocity as requested; arrangement event diff and dry patch identity checked.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Which part should stay the same? Nothing applied. Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB08",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-M,MB-A",
+    "Creator says": "I like that bass sound. It just doesn't go deep enough.",
+    "Capability and acceptance oracle": "Retain the upper patch and its notes; layer or reshape the sub only; compare fundamental energy, upper-band change and headroom in level-matched A/B, keep layer removable.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB09",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-M",
+    "Creator says": "There's something good about that weird bell. Make it sparkle in the gaps instead of playing constantly.",
+    "Capability and acceptance oracle": "Keep existing timbre identity, map triggers to phrase gaps and reduce overlapping attack events; compare note occupancy against the vocal and verify dry take unchanged.",
+    "baseline_router": "ready",
+    "baseline_actions": [
+      "patch.set:melody"
+    ],
+    "baseline_reason": ""
+  },
+  {
+    "ID": "MB10",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-M,MB-E",
+    "Creator says": "Take the hats out there, then bring them back in triplets after the turn.",
+    "Capability and acceptance oracle": "Mute specified section, perform subdivision change at exact boundary and preserve relative kick/snare; render through transition and check later sections are untouched.",
+    "baseline_router": "unsupported",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests. The studio can swing its 16th-note grid, but it cannot change meter or independently layer triplets or polyrhythms."
+  },
+  {
+    "ID": "MB11",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-E",
+    "Creator says": "Make the verse smooth and let the chorus suddenly get unruly. Same vocal.",
+    "Capability and acceptance oracle": "Section-specific shifts in rhythm, palette and bass motion under a fixed vocal; render boundary preview and preserve unrelated verse state when revising chorus.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB12",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-E",
+    "Creator says": "Try a pitched chop on that one syllable. Don't retune the rest.",
+    "Capability and acceptance oracle": "Explicit source-edit intent required; derivative lane with local slice, crossfade and editable pitch; guard that all other dry regions stay sample-identical and offer undo.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB13",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-L",
+    "Creator says": "Make this guitar feel part of the band. The second hit jumps out. Keep it tucked away.",
+    "Capability and acceptance oracle": "Correct only the second hit's perceived level relative to the first, then set quiet accompaniment perspective; scope gain region and reject a master volume change.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB14",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-L",
+    "Creator says": "That chord hangs too long. Keep this take, but use the shorter ending from the other one.",
+    "Capability and acceptance oracle": "Audition and comp the bounded region from an alternate editable take; splice and crossfade, check no double transient, untouched source takes and exact adjacent timing.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB15",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-L",
+    "Creator says": "Keep that piano's muscle, but don't let its low end crowd the bass.",
+    "Capability and acceptance oracle": "Compare targeted piano low cut or voicing change, retain perceived piano attack and dominance where requested; verify bass lane events and stem unchanged.",
+    "baseline_router": "clarify",
+    "baseline_actions": [],
+    "baseline_reason": "Which part should stay the same? Nothing applied. Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB16",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "MB-Z,MB-P",
+    "Creator says": "That take is close. Ask me for the same line a little earlier and with barely any vibrato.",
+    "Capability and acceptance oracle": "Give specific encouraging direction on one phrase with a cue/audition; retain first take, record new take only on deliberate input, align and compare both without moving other phrases.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB17",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-Z",
+    "Creator says": "Give me another take of that line, once to either side. Don't just duplicate the lead.",
+    "Capability and acceptance oracle": "Capture two separate performances, preserve distinct waveforms, pan each independently, and leave the lead centered/intact; offer dry and doubled checks.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB18",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-Z",
+    "Creator says": "Let the voice go from light to full across the build; don't fake it by turning up the whole track.",
+    "Capability and acceptance oracle": "Offer performance cues or approved take comp by section; verify the master stays unchanged; assess timbre/intensity arc and audition it against accompaniment transitions.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB19",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-Z",
+    "Creator says": "The build needs to feel together. Make the keys open up with the vocal texture, not at random.",
+    "Capability and acceptance oracle": "Tie key density, filter motion and optional vocoder texture to explicit phrase landmarks; no edit outside the build, keep intelligibility and phase continuity; separate dry and derived stems.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:keys"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB20",
+    "Tier": "P2",
+    "Live": "Missing",
+    "Source": "MB-F,MB-A",
+    "Creator says": "I don't have that synth or sample. Make an original patch that does the same job, then let me flip my own bounce.",
+    "Capability and acceptance oracle": "Use synthesis and owned project material, save editable source and derivative; prove no third-party waveform imported and transpose/time changes affect only the bounce. Don't imply rights clearance for recognizable music.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB21",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-P,MB-PBS",
+    "Creator says": "Don't pile on more tracks. Play it through and tell me whether it has a real ending.",
+    "Capability and acceptance oracle": "Audit full playback with an explicit ending landmark, list concrete unresolved roles or recommend no change; no write until asked; compare stop, release and alternate ending with same preceding mix.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB22",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-H,MB-L",
+    "Creator says": "Turn the chord over so the bass can move, but let the top note stay put.",
+    "Capability and acceptance oracle": "Pick a different lower voicing and bass motion under fixed melody; test note identity at top, changed voicing below, bass register and destination stability.",
+    "baseline_router": "partial",
+    "baseline_actions": [
+      "layer.set:bass"
+    ],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB23",
+    "Tier": "P1",
+    "Live": "Missing",
+    "Source": "MB-S,MB-L",
+    "Creator says": "Clean up the silence between lines, but don't cut off breaths or soft word endings.",
+    "Capability and acceptance oracle": "Offer a gated or manually shaped preview with hysteresis/release, protected breath/tail intervals and no dry-source mutation; prove real silent floor reduction and intact low-level syllables.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  },
+  {
+    "ID": "MB24",
+    "Tier": "P0",
+    "Live": "Missing",
+    "Source": "MB-M,MB-E,MB-PBS",
+    "Creator says": "Play the vocal alone, then the backing you hear, then both together. Don't commit yet.",
+    "Capability and acceptance oracle": "Create level-aware sequential dry, accompaniment and combined previews on one aligned timeline; no edits to stored project, master or stems until explicit apply. A solo toggle without a new musical hypothesis does not pass.",
+    "baseline_router": "unknown",
+    "baseline_actions": [],
+    "baseline_reason": "Direct controls can change the band, tempo, hook instrument and 3D scene. Use a shortcut, or enable the optional composer for less literal requests."
+  }
+]
