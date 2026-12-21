@@ -1,31 +1,39 @@
 # Éffervescence
 
+**[Launch Live Demo](https://andrewsuther.github.io/effervescence/)**
+
+Play in your browser. No account, install, or Terminal commands needed.
+
 ## Inspiration: Google's original video
 
 **[▶ Watch Google's live disco demo on X](https://x.com/Google/status/2134039753381285922)**
 
 Listen for the spoken arrangement changes and the sung notes that become a synth line; watch the visuals change while the beat keeps going. The demo starts in D minor at 122 BPM. [Google's follow-up](https://x.com/Google/status/2134039960676413573) identifies Antigravity and Gemini Helium. Google's original studio and microphone wiring weren't available to verify; this repo is an independent working baseline and contribution guide.
 
-[Run the baseline](#run-the-baseline) · [See what's missing](#build-the-missing-parts) · [Copy the contributor interview prompt](#contributor-interview-pick-a-missing-piece-and-ship-it)
+[Try the studio](#try-the-studio) · [Local Development](#local-development) · [See what's missing](#build-the-missing-parts) · [Copy the contributor interview prompt](#contributor-interview-pick-a-missing-piece-and-ship-it)
 
-## Run the baseline
+## Try the studio
 
-On a Mac, unzip the project into `~/Downloads` or clone it from GitHub. If you used the ZIP, run these in **Terminal**:
+1. Click **Play groove**. It starts at 122 BPM on a D minor tonic, with a starter Dm7/F progression (not a transcription of Google's complete arrangement).
+2. With the beat running, try **Add tambourine**, **Keys organ**, or **Tunnel ice**. Try typing `Am7 to C` or `set tempo to 126`. The transport keeps running and the **Studio events** panel shows what changed.
+3. Put on headphones. Click **Hum a hook**, allow microphone access for this site, hum a few separate clear notes, then click **Finish hum**. The app estimates one pitch at a time and places it on its sixteenth-note grid. It applies the pattern at the next four-bar loop. **Download WAV** exports the current four-bar arrangement plus a short tail, not the whole performance.
+
+**Microphone:** the hum path analyzes audio locally, does not store the recording, and stops the mic when the attempt finishes. The separate optional **Speak a command** button uses browser speech recognition if available. That service may send audio off-device and only forwards text to the preset command parser. It's not Gemini. Browser speech service and physical Mac microphones weren't verified for this starter; use typed commands if needed. No first-party cloud mic path is wired in.
+
+## Local Development
+
+With Node.js 20 or newer, open **Terminal** and run:
 
 ```sh
-cd "$HOME/Downloads/antigravity-disco-starter"
-node --version  # requires Node 20 or newer
+git clone https://github.com/andrewsuther/effervescence.git
+cd effervescence
 npm test
 npm start
 ```
 
-Then open **http://localhost:4173** in desktop Chrome. No package install, API key, Google login, or external service is needed for the local baseline. The dev server only listens on localhost. If the port is busy, use `PORT=4174 npm start` and open the URL printed in Terminal. Don't double-click `index.html`; the browser needs the local server to load its modules.
+Then open [http://localhost:4173](http://localhost:4173) in a browser. No package install, API key, or login is needed. The development server only listens on localhost. If the port is busy, run `PORT=4174 npm start` and use the URL printed in Terminal. If you're working from a ZIP, unzip it, open Terminal in the unzipped folder, and run `npm test` and `npm start` there. Don't open `index.html` as a local file; browser modules need to be served over HTTP or HTTPS.
 
-1. Click **Play groove**. It starts at 122 BPM on a D minor tonic, with a starter Dm7/F progression (not a transcription of Google's complete arrangement).
-2. With the beat running, try **Add tambourine**, **Keys organ**, or **Tunnel ice**. Try typing `Am7 to C` or `set tempo to 126`. The transport keeps running and the **Studio events** panel shows what changed.
-3. Put on headphones. Click **Hum a hook**, allow Chrome's microphone, hum a few separate clear notes, then click **Finish hum**. The app estimates one pitch at a time and places it on its sixteenth-note grid. It applies the pattern at the next four-bar loop. **Download WAV** exports the current four-bar arrangement plus a short tail, not the whole performance.
-
-**Microphone:** the hum path analyzes audio locally, does not store the recording, and stops the mic when the attempt finishes. The separate optional **Speak a command** button uses browser speech recognition if available. That service may send audio off-device and only forwards text to the preset command parser. It's not Gemini. Browser speech service and physical Mac microphones weren't verified for this starter; use typed commands if needed. No first-party cloud mic path is wired in.
+GitHub Actions runs `npm test` and stages the static app on pull requests. When a change lands on `main`, a successful test run publishes the same files to GitHub Pages. No server or build dependencies are needed.
 
 ## Build the missing parts
 
@@ -66,7 +74,7 @@ Interview me as the contributor to Antigravity Disco Starter. First read README.
 
 ### Send the contribution back
 
-1. On GitHub, fork [this repository](https://github.com/andrewsuther/antigravity-disco-starter). On your fork, use **Code** to copy the clone URL. In Terminal run `git clone YOUR_FORK_URL effervescence`, then `cd effervescence` and `git switch -c feat/disco-contribution`. Replace `YOUR_FORK_URL` with the actual copied URL.
+1. On GitHub, fork [this repository](https://github.com/andrewsuther/effervescence). On your fork, use **Code** to copy the clone URL. In Terminal run `git clone YOUR_FORK_URL effervescence`, then `cd effervescence` and `git switch -c feat/disco-contribution`. Replace `YOUR_FORK_URL` with the actual copied URL.
 2. Run the interview in that clone. Implement the chosen change, keep the contribution pack free of private interview notes, and run `npm test` plus the agreed manual check. Review `git diff` before staging. Commit your changed files, then run `git push -u origin HEAD` to publish the branch on **your fork**, not the original repo.
 3. On GitHub, open a pull request from your fork's feature branch into `andrewsuther/effervescence:main`. Paste the prepared PR body with setup steps, what changed, exact validation, limitations, and what is still open. The maintainer reviews and merges; no collaborator access is needed to propose a change from a fork.
 
@@ -76,4 +84,4 @@ Automated Node tests cover valid and malformed edits, isolated state changes, ho
 
 ## Share and contribute
 
-The portable ZIP is also a local Git repo, with its initial commit on `main` and no remote. If you received the ZIP, you can run it immediately. To contribute, follow the fork, branch, and pull request steps above. No public app deployment or GitHub Pages site is needed. No open-source license is granted by this starter; the owner can choose one separately.
+The portable ZIP is also a local Git repo, with its initial commit on `main` and no remote. If you received the ZIP, you can run it immediately. To contribute, follow the fork, branch, and pull request steps above. No open-source license is granted by this starter; the owner can choose one separately.
