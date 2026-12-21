@@ -10,7 +10,7 @@ const own = (object,key) => typeof key==='string' && Object.hasOwn(object,key);
 const shape = (x,...keys) => Object.keys(x).length===keys.length && keys.every(k=>Object.hasOwn(x,k));
 const record = value => value !== null && typeof value==='object' && !Array.isArray(value);
 
-export const createState = () => ({bpm:122,prog:['Dm7','F'],keys:'electric piano',bass:'octave',lead:'pluck',palette:'neon',enabled:{drums:true,bass:true,keys:true,perc:false,melody:false},hook:[],pending:null});
+export const createState = () => ({bpm:122,prog:['Dm7','F'],keys:'electric piano',bass:'octave',lead:'pluck',palette:'neon',scene:'tunnel',tone:'neutral',voicings:null,visualStyle:null,enabled:{drums:true,bass:true,keys:true,perc:false,melody:false},hook:[],pending:null});
 
 export function commitPendingHook(state){
   if (!state.pending) return false;
@@ -28,8 +28,11 @@ export function applyAction(state, action, {running=false}={}) {
       return done(`Tempo set to ${action.bpm} BPM.`);
     case 'harmony.set':
       if(!shape(action,'type','chords') || !Array.isArray(action.chords) || action.chords.length!==2 || !own(CH,action.chords[0]) || !own(CH,action.chords[1])) return fail('Choose two supported chords.');
-      state.prog=action.chords.slice();
+      state.prog=action.chords.slice();state.voicings=null;
       return done(`Progression: ${state.prog.join(' / ')}.`);
+    case 'harmony.voicings':
+      if(!shape(action,'type','bars')||!Array.isArray(action.bars)||action.bars.length!==4||!Array.from(action.bars).every(ns=>Array.isArray(ns)&&int(ns.length,2,5)&&Array.from(ns).every((n,i)=>int(n,42,76)&&(!i||n>ns[i-1]))))return fail('Use four ascending playable voicings.');
+      state.voicings=action.bars.map(ns=>ns.slice());return done('New four-bar harmony.');
     case 'layer.set':
       if(!shape(action,'type','layer','enabled') || !own(layers,action.layer) || typeof action.enabled!=='boolean') return fail('Choose a supported layer and an on/off state.');
       state.enabled[action.layer]=action.enabled;
@@ -40,8 +43,17 @@ export function applyAction(state, action, {running=false}={}) {
       return done(`${layers[action.layer]}: ${action.patch}.`);
     case 'visual.palette':
       if(!shape(action,'type','palette') || !palettes.includes(action.palette)) return fail('Choose neon, ice or sunset.');
-      state.palette=action.palette;
-      return done(`Tunnel palette: ${action.palette}.`);
+      state.palette=action.palette;state.visualStyle=null;
+      return done(`Scene palette: ${action.palette}.`);
+    case 'visual.style':
+      if(!shape(action,'type','scene','rgb','motion')||!['tunnel','stadium','orbit'].includes(action.scene)||!Array.isArray(action.rgb)||action.rgb.length!==3||!Array.from(action.rgb).every(n=>int(n,0,255))||!Number.isFinite(action.motion)||action.motion<0||action.motion>2)return fail('Choose valid scene colors and motion.');
+      state.scene=action.scene;state.visualStyle={rgb:action.rgb.slice(),motion:action.motion};return done(`Custom ${action.scene} lighting.`);
+    case 'visual.scene':
+      if(!shape(action,'type','scene')||!['tunnel','stadium','orbit'].includes(action.scene))return fail('Choose tunnel, stadium or orbit.');
+      state.scene=action.scene;return done(`Scene: ${action.scene}.`);
+    case 'keys.tone':
+      if(!shape(action,'type','tone')||!['dark','neutral','bright'].includes(action.tone))return fail('Choose a supported keys tone.');
+      state.tone=action.tone;return done(`Keys tone: ${action.tone}.`);
     case 'hook.replace': {
       if(!shape(action,'type','notes') || !Array.isArray(action.notes) || !int(action.notes.length,1,64)) return fail('Send 1–64 timed hook notes.');
       let previous=-1;
