@@ -4,7 +4,7 @@ const notes={type:'array',items:{type:'integer'}};
 const num={type:'number'},str={type:'string'};
 const variant=(op,properties)=>({type:'object',properties:{op:{type:'string',enum:[op]},...properties},required:['op',...Object.keys(properties)],additionalProperties:false});
 export const schema={type:'object',properties:{summary:str,edits:{type:'array',items:{anyOf:[
- variant('tempo',{n:num}),variant('layer',{target:str,value:{type:'string',enum:['on','off']}}),variant('patch',{target:str,value:str}),variant('tone',{value:{type:'string',enum:['dark','neutral','bright']}}),variant('harmony',{a:notes,b:notes,c:notes,d:notes}),variant('melody',{a:notes,b:notes,c:notes}),variant('visual',{value:{type:'string',enum:['tunnel','stadium','orbit']},a:notes,n:num})]
+ variant('tempo',{n:num}),variant('density',{n:num}),variant('layer',{target:str,value:{type:'string',enum:['on','off']}}),variant('patch',{target:str,value:str}),variant('tone',{value:{type:'string',enum:['dark','neutral','bright']}}),variant('harmony',{a:notes,b:notes,c:notes,d:notes}),variant('melody',{a:notes,b:notes,c:notes}),variant('visual',{value:{type:'string',enum:['tunnel','stadium','orbit']},a:notes,n:num})]
  }}},required:['summary','edits'],additionalProperties:false};
 export const composerRules=`You compose live music and stage design. Interpret creative direction, not keywords. Return JSON with summary (one short plain English sentence) and edits (0-8 objects). Preserve unmentioned tracks and all explicit locks. Never stop playback. If not possible, explain and use no edits. New musical and visual ideas are welcome within these playable controls:
 - tempo n=65..170.
@@ -13,12 +13,13 @@ export const composerRules=`You compose live music and stage design. Interpret c
 - tone value=dark,neutral,bright (keys only).
 - harmony a,b,c,d: one MIDI voicing array per bar, 2-5 ascending notes between 42 and 76. Provide all four. Custom harmony changes keys only. Bass keeps its existing root pattern unless a separate bass control is requested.
 - melody a=16th-note onset positions (0..63, strictly increasing), b=MIDI pitches (40..88), c=durations (1..64 within loop). Equal array lengths; 1-16 notes. Generate new pitches and rhythm rather than describing them.
+- density n=0.5..1.5 for scene geometry detail.
 - visual value=tunnel,stadium,orbit; a=three RGB integers 0..255 for custom accent, n=motion intensity 0..2. Customize the atmosphere, not just the scene name.
 Examples: {"summary":"Amber lights over the stadium.","edits":[{"op":"visual","value":"stadium","a":[255,133,59],"n":0.6}]}.
 Use edits for the last request as a musical collaborator. Output only the JSON object, no markdown.`;
-const allowed={tempo:['op','n'],layer:['op','target','value'],patch:['op','target','value'],tone:['op','value'],harmony:['op','a','b','c','d'],melody:['op','a','b','c'],visual:['op','value','a','n']};
+const allowed={density:['op','n'],tempo:['op','n'],layer:['op','target','value'],patch:['op','target','value'],tone:['op','value'],harmony:['op','a','b','c','d'],melody:['op','a','b','c'],visual:['op','value','a','n']};
 export function requestText(text,state,previous=''){
- const ctx={bpm:state.bpm,layers:state.enabled,keys:state.keys,bass:state.bass,lead:state.lead,tone:state.tone,harmony:state.voicings||state.prog,scene:state.scene};
+ const ctx={bpm:state.bpm,layers:state.enabled,keys:state.keys,bass:state.bass,lead:state.lead,tone:state.tone,harmony:state.voicings||state.prog,scene:state.scene,density:state.density};
  return JSON.stringify({studio:ctx,lastApplied:previous.slice(0,180),request:text.trim().slice(0,500)});
 }
 export function decodePlan(raw,state,request=''){
@@ -27,6 +28,7 @@ export function decodePlan(raw,state,request=''){
   const actions=p.edits.map(e=>{
    if(!e||!Object.hasOwn(allowed,e.op)||Object.keys(e).length!==allowed[e.op].length||!allowed[e.op].every(k=>Object.hasOwn(e,k)))throw Error();
    switch(e.op){
+    case 'density':return {type:'visual.density',density:e.n};
     case 'tempo':return {type:'tempo.set',bpm:e.n};
     case 'layer':if(!['on','off'].includes(e.value))throw Error();return {type:'layer.set',layer:e.target,enabled:e.value==='on'};
     case 'patch':return {type:'patch.set',layer:e.target,patch:e.value};

@@ -1,5 +1,7 @@
 # Build plan: from this loop to the demo-style workflow
 
+[Current verification and release gates](RELEASE_GATE.md) distinguish what is implemented on the performance branch, what was tested, and what still requires actual provider/device evidence. The milestones below retain the original experiment plans; where they propose an approach, that is not a claim that the current build uses it.
+
 [Watch Google's original clip](https://x.com/Google/status/2134039753381285922). The target is a continuous jam: ask for a change, hear and see it, sing a hook, hear it loop, then make the next change without restarting. The video shows studio-specific controls and timed notes, but does not establish which APIs or routing Google used.
 
 ## Milestone 1: same coding tools, local proof

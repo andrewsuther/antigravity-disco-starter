@@ -7,14 +7,16 @@ export function project([x,y,z],w,h){
 const ring=(n,rx,ry,z,twist=0)=>Array.from({length:n},(_,j)=>{const a=j*TAU/n+twist;return [rx*Math.cos(a),ry*Math.sin(a),z];});
 const segment=(out,a,b,color,width=1,alpha=.8)=>out.push({a,b,color,width,alpha});
 function connect(out,points,color,width,alpha){for(let i=0;i<points.length;i++)segment(out,points[i],points[(i+1)%points.length],color,width,alpha);}
-export function geometry(scene,phase,pulse){
+export function geometry(scene,phase,pulse,density=1){
+ density=Math.max(.5,Math.min(1.5,density));
  const out=[];
  if(scene==='stadium'){
   // Perspective view of a stage, seating tiers and overhead light rig.
-  for(let i=0;i<8;i++){
-   const rx=3+i*.65, ry=1.6+i*.34, elev=-.55+i*.22, pts=Array.from({length:24},(_,j)=>{
+  const tiers=Math.round(8*density);
+  for(let i=0;i<tiers;i++){
+   const tier=i*7/Math.max(1,tiers-1),rx=3+tier*.65, ry=1.6+tier*.34, elev=-.55+tier*.22, pts=Array.from({length:24},(_,j)=>{
     const a=j*TAU/24;return [Math.cos(a)*rx,elev,9+Math.sin(a)*ry];
-   });connect(out,pts,i%4,i===0?2:1,.45+i*.056);
+   });connect(out,pts,i%4,i===0?2:1,.45+tier*.056);
   }
   const floor=[[-2.25,-.5,6.6],[2.25,-.5,6.6],[2.25,-.5,11],[-2.25,-.5,11]];
   connect(out,floor,2,2,.95);
@@ -25,9 +27,10 @@ export function geometry(scene,phase,pulse){
   }
   segment(out,[-4.7,2.6,10],[4.7,2.6,10],1,2,.75);
  }else if(scene==='orbit'){
-  for(let k=0;k<5;k++){
+  const ringCount=Math.round(5*density);
+  for(let k=0;k<ringCount;k++){
    const pts=Array.from({length:36},(_,j)=>{
-    const a=j*TAU/36, r=1.15+k*.4, t=k*.65+phase*.23;
+    const a=j*TAU/36, r=1.15+k*1.6/Math.max(1,ringCount-1), t=k*.65+phase*.23;
     const x=r*Math.cos(a), y=r*Math.sin(a);
     return [x*Math.cos(t)-y*.45*Math.sin(t),x*Math.sin(t)+y*.45*Math.cos(t),6.1+y*.8];
    }); connect(out,pts,k%4,k===0?2:1,.64);
@@ -36,8 +39,9 @@ export function geometry(scene,phase,pulse){
   for(const [i,j] of [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]])segment(out,v[i],v[j],3,1+pulse*1.8,.88);
  }else{
   const rings=[];
-  for(let k=0;k<13;k++){
-   const z=1.12+((k*1.12-(phase*.46)%1.12+1.12)%14.56),twist=.17*z+Math.sin(phase*.19)*.25;
+  const ringCount=Math.round(13*density), spacing=14.56/ringCount;
+  for(let k=0;k<ringCount;k++){
+   const z=1.12+((k*spacing-(phase*.46)%spacing+spacing)%14.56),twist=.17*z+Math.sin(phase*.19)*.25;
    const pts=ring(8,2.65,1.6,z,twist);rings.push(pts);connect(out,pts,k%4,k%3?1:2,.65);
   }
   rings.sort((a,b)=>a[0][2]-b[0][2]);
@@ -48,7 +52,7 @@ export function geometry(scene,phase,pulse){
 export function drawScene(ctx,w,h,state,phase,pulse){
  const pal=[...(colors[state.palette]||colors.neon)];if(state.visualStyle){const c=state.visualStyle.rgb;pal[1]=`rgb(${c.join(',')})`;pal[3]=`rgb(${c.map(v=>Math.round(140+v*.45)).join(',')})`;} const bg=ctx.createRadialGradient(w*.5,h*.48,3,w*.5,h*.48,Math.max(w,h)*.6);
  bg.addColorStop(0,'#2f1b4a');bg.addColorStop(.57,'#161329');bg.addColorStop(1,'#080914');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- const lines=geometry(state.scene,phase*(state.visualStyle?.motion??1),pulse).sort((a,b)=>(b.a[2]+b.b[2])-(a.a[2]+a.b[2]));
+ const lines=geometry(state.scene,phase*(state.visualStyle?.motion??1),pulse,state.density).sort((a,b)=>(b.a[2]+b.b[2])-(a.a[2]+a.b[2]));
  for(const line of lines){const a=project(line.a,w,h),b=project(line.b,w,h);if(!a||!b)continue;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.globalAlpha=line.alpha;ctx.strokeStyle=pal[line.color];ctx.lineWidth=line.width;ctx.stroke();}
  ctx.globalAlpha=1;
 }

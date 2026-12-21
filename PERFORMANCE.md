@@ -2,7 +2,7 @@
 
 ## Start without an account
 
-Play the groove. Try **Darker chords, keep the bass**, then **Make them an organ**. Switch to **Stadium sunset** or **Orbit ice** while the groove plays. Direct edits use a defined musical vocabulary and take effect at the next available bar. These controls are not Gemini Helium.
+Play the groove. Try **Darker chords, keep the bass**, then **Make them an organ**. Switch to **Stadium sunset** or **Orbit ice** while the groove plays. Direct music edits use a defined vocabulary and take effect at the next bar; standalone scene edits can land on the next beat. Scene detail lets you choose Light, Standard or Dense geometry. These controls are not Gemini Helium.
 
 Select **Listen: talk or hum** in a supported desktop browser. The browser may first download its on-device English speech pack. Allow the microphone, wear headphones, and leave a brief pause after a thought or tune. Recognized speech sends an edit; a steady sung or hummed line becomes quantized MIDI notes at the next four-bar loop. Microphone input is opt-in, is not recorded or uploaded and stops on button press, tab switch or a ten-minute timeout. If speech is unavailable, type your edit and use **Hands-free hum** or **Hum manually**. Background sound, vocal glides and overlapping speakers can confuse the pitch heuristic.
 
@@ -31,4 +31,4 @@ Google confirms Gemini Helium via the Gemini API and in Antigravity. The public 
 
 ## Engineering boundaries
 
-Web Audio schedules on its own clock, performance phrases and typed controls share one validated action boundary, on-device pitch tracking extracts notes, and Canvas projects and depth-sorts actual scene geometry. The Helium network operation is asynchronous and never accepts or runs code. The optional browser model uses Chrome's runtime, with no separate app model payload, account or API key. Helium is named in [Google's demo follow-up](https://x.com/Google/status/2134039960676413573); Google also names Antigravity. The published material reviewed does not substantiate ElevenLabs, Lyria or a specific graphics engine for that demo.
+[See the 21 recorded loops and release gates](RELEASE_GATE.md). Web Audio schedules on its own clock, performance phrases and typed controls share one validated action boundary, on-device pitch tracking extracts notes, and Canvas projects and depth-sorts actual scene geometry. The Helium network operation is asynchronous and never accepts or runs code. The optional browser model uses Chrome's runtime, with no separate app model payload, account or API key. Helium is named in [Google's demo follow-up](https://x.com/Google/status/2134039960676413573); Google also names Antigravity. The published material reviewed does not substantiate ElevenLabs, Lyria or a specific graphics engine for that demo.

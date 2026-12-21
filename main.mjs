@@ -3,23 +3,24 @@ import { pitch, extract } from "./pitch.mjs";
 import { wav } from "./wav.mjs";
 import { applyAction, commitPendingHook, createState } from "./actions.mjs";
 import {interpret, applyBatch} from "./performance.mjs";
-import {phraseTracker, classifyPhrase} from "./phrasing.mjs";
+import {phraseTracker, classifyPhrase, finalTranscriptTracker} from "./phrasing.mjs";
 import {drawScene} from "./scene.mjs";
 import {composerRules,decodePlan,requestText,schema} from "./composer.mjs";
 const $=id=>document.getElementById(id), spec={drums:'Drums',bass:'Bass',keys:'Keys',perc:'Tambourine',melody:'Hook'};
 const state=createState();
 let target=null,staged=[],mode="direct",model=null,job=null,lastPlan="",initializing=false;
-let recoveryCount=0,lastGapMs=0,visualKey="";
+let recoveryCount=0,lastGapMs=0,visualKey="",editRevision=0;
 let ac, master, noise, running=false, timer, step=0, next=0, queue=[], displayStep=0, visualStep=0, lastGridTime=0, pulse=0, recentKick=-1, session=0;
 const audioType=window.AudioContext||window.webkitAudioContext;
 function tell(s,error=false){const el=$('status');el.textContent=s;el.toggleAttribute('data-error',error);}
-function schedule(){if(!running)return;if(next<ac.currentTime-.12){recoveryCount++;lastGapMs=Math.round((ac.currentTime-next)*1000);next=ac.currentTime+.025;}while(next<ac.currentTime+.10){if(step%16===0&&staged.length)flushEdits();if(step%64===0&&state.pending){commitPendingHook(state);sync();}const seq=step++,i=seq%64;arrangement(ac,master,noise,next,i,state);queue.push({t:next,i,seq});next+=60/state.bpm/4;}}
+function schedule(){if(!running)return;if(next<ac.currentTime-.12){recoveryCount++;lastGapMs=Math.round((ac.currentTime-next)*1000);next=ac.currentTime+.025;}while(next<ac.currentTime+.10){if(staged.length&&step%4===0)flushEdits(step%16!==0);if(step%64===0&&state.pending){commitPendingHook(state);sync();}const seq=step++,i=seq%64;arrangement(ac,master,noise,next,i,state);queue.push({t:next,i,seq});next+=60/state.bpm/4;}}
 async function play(){if(running)return;if(!audioType){tell('This browser does not support browser audio.',true);return;}const request=++session;try{ac=ac||new audioType();await ac.resume();if(request!==session)return;master=route(ac);noise=noise||makeNoise(ac);running=true;step=0;queue=[];next=ac.currentTime+.05;schedule();timer=setInterval(schedule,22);sync();tell('Groove playing. Try “add tambourine” or “make the keys an organ”.');}catch{tell('Could not start audio. Try Play groove in desktop Chrome.',true)}}
 function stop(){session++;clearInterval(timer);if(master&&ac)master.gain.setTargetAtTime(.0001,ac.currentTime,.02);running=false;queue=[];flushEdits();sync();tell('Groove paused. Your changes are still here.');}
 // A future adapter receives this function as a callback, not access to the DOM or audio clock.
 function dispatch(candidate, source='controls') {
   const result=applyAction(state,candidate,{running});
   if (!result.ok) {tell(result.error,true);return result;}
+  editRevision++;
   const entry=document.createElement('li');
   entry.textContent=`${source}: ${result.message}`;
   $('events').prepend(entry);
@@ -27,22 +28,25 @@ function dispatch(candidate, source='controls') {
   sync();tell(result.message);return result;
 }
 function tempo(n, source='controls'){return dispatch({type:'tempo.set',bpm:n},source);}
-function flushEdits(){const pending=staged;staged=[];for(const {actions,source,started,providerMs} of pending){const result=applyBatch(state,actions,{running});if(result.ok){const entry=document.createElement('li');entry.textContent=`${source}: ${result.message}`;if(started!==undefined){entry.dataset.requestMs=String(Math.round(performance.now()-started));if(providerMs!==undefined)entry.dataset.providerMs=String(providerMs);}$('events').prepend(entry);if($('events').children.length>6)$('events').lastElementChild.remove();}tell(result.message||result.error,!result.ok);}sync();}
+const visualOnly=actions=>actions.every(a=>a.type.startsWith('visual.'));
+const nextCue=actions=>visualOnly(actions)&&staged.every(x=>visualOnly(x.actions))?'beat':'bar';
+function flushEdits(visualCue=false){let count=staged.length;if(visualCue){const firstMusic=staged.findIndex(x=>!visualOnly(x.actions));if(firstMusic>=0)count=firstMusic;}if(!count)return;const pending=staged.splice(0,count);for(const {actions,source,started,providerMs,summary} of pending){const result=applyBatch(state,actions,{running});if(result.ok){if(summary)lastPlan=summary;const entry=document.createElement('li');entry.textContent=`${source}: ${result.message}`;if(started!==undefined){entry.dataset.requestMs=String(Math.round(performance.now()-started));if(providerMs!==undefined)entry.dataset.providerMs=String(providerMs);}$('events').prepend(entry);if($('events').children.length>6)$('events').lastElementChild.remove();}tell(result.message||result.error,!result.ok);}sync();}
 function command(raw,source='text',quiet=false){
  const projected=structuredClone(state);for(const entry of staged)applyBatch(projected,entry.actions,{running});
  const edit=interpret(raw,{target,bpm:projected.bpm});
- if(!edit){if(!quiet)tell('No edit applied. Try “make the chords darker, keep the bass” or “switch to the stadium”.',true);return false;}
+ if(!edit){if(!quiet)tell('No edit applied. Try “keys organ”, “set tempo to 110”, or “stadium sunset”.',true);return false;}
  if(edit.transport){edit.transport==='play'?play():stop();return true;}
  const check=applyBatch(projected,edit.actions,{running});
  if(!check.ok||staged.length>=12){if(!quiet)tell(check.error||'Wait for the next bar before adding more edits.',true);return false;}
- target=edit.target;staged.push({actions:edit.actions,source});
- if(running)tell('Queued for the next bar: '+check.message);else flushEdits();return true;
+ const cue=nextCue(edit.actions);target=edit.target;editRevision++;staged.push({actions:edit.actions,source});
+ if(running)tell(`Queued for the next ${cue}: ${check.message}`);else flushEdits();return true;
 }
 function setLayer(layer,enabled,source){return dispatch({type:'layer.set',layer,enabled},source);}
-function sync(){for(const k of Object.keys(spec))$('layer-'+k).setAttribute('aria-pressed',String(state.enabled[k]));$('tempo').value=state.bpm;$('patches').textContent=state.keys+' keys · '+state.bass+' bass · '+(state.pending?state.pending.length+' hook notes queued':state.hook.length?state.hook.length+' hook notes':state.lead+' hook synth');$('chord').textContent=state.voicings?'CUSTOM HARMONY':state.prog.join(' / ');$('scene').textContent=state.scene.toUpperCase();$('visual').setAttribute('aria-label',`${state.scene} three-dimensional scene`);$('meter').textContent=running?'LIVE · '+state.bpm+' BPM':'READY';$('play').textContent=running?'Pause groove':'Play groove';$('play').setAttribute('aria-pressed',String(running));}
+function sync(){for(const k of Object.keys(spec))$('layer-'+k).setAttribute('aria-pressed',String(state.enabled[k]));$('tempo').value=state.bpm;const custom=$('scene-custom');custom.value=String(state.density);custom.hidden=[.5,1,1.5].includes(state.density);custom.textContent=`Custom (${Math.round(state.density*100)}%)`;$('scene-detail').value=String(state.density);$('patches').textContent=state.keys+' keys · '+state.bass+' bass · '+(state.pending?state.pending.length+' hook notes queued':state.hook.length?state.hook.length+' hook notes':state.lead+' hook synth');$('chord').textContent=state.voicings?'CUSTOM HARMONY':state.prog.join(' / ');$('scene').textContent=state.scene.toUpperCase();$('visual').setAttribute('aria-label',`${state.scene} three-dimensional scene`);$('meter').textContent=running?'LIVE · '+state.bpm+' BPM':'READY';$('play').textContent=running?'Pause groove':'Play groove';$('play').setAttribute('aria-pressed',String(running));}
 for(const [k, label] of Object.entries(spec)){const el=document.createElement('button');el.textContent=label;el.id='layer-'+k;el.addEventListener('click',()=>setLayer(k,!state.enabled[k]));$('layers').append(el)}
 for(const s of ['Darker chords, keep the bass','Make them an organ','Stadium sunset','Orbit ice','Tunnel neon','Add tambourine']){const el=document.createElement('button');el.textContent=s;el.addEventListener('click',()=>command(s));$('examples').append(el);}
 $('play').onclick=()=>running?stop():play();$('tempo').onchange=()=>{const n=Number($('tempo').value);if(n>=65&&n<=170){tempo(n);tell('Tempo set to '+state.bpm+' BPM.')}else{sync();tell('Pick a tempo from 65 to 170 BPM.',true);}};
+$('scene-detail').onchange=()=>dispatch({type:'visual.density',density:Number($('scene-detail').value)});
 $('command').onsubmit=e=>{e.preventDefault();submitEdit($('request').value);};
 const browserOptions={expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]};
 const modeStatus=$('composer-mode');
@@ -65,10 +69,11 @@ async function submitEdit(raw,source='text'){
  const text=raw.trim();if(!text)return false;
  if(mode==='direct'||interpret(text)?.transport)return command(text,source,source!=='text');
  if(job){if(source==='text')tell('An edit is already being composed. The groove keeps playing.');return false;}
- const chosen=mode,started=performance.now(),controller=new AbortController();job=controller;
+ const chosen=mode,started=performance.now(),revision=editRevision,controller=new AbortController();job=controller;
  tell('Composing an edit. The groove keeps playing.');
  try{
-  const prompt=requestText(text,state,lastPlan);let raw,providerMs;
+  const promptState=structuredClone(state);for(const x of staged)applyBatch(promptState,x.actions,{running});
+  const prompt=requestText(text,promptState,staged.filter(x=>x.summary).at(-1)?.summary||lastPlan);let raw,providerMs;
   if(chosen==='helium'){
    const response=await fetch('./api/composer',{method:'POST',headers:{'content-type':'application/json'},body:prompt,signal:controller.signal});const result=await response.json();
    if(!response.ok)throw Error(result.error||'Helium could not complete this edit.');raw=result.raw;providerMs=result.providerMs;
@@ -77,13 +82,14 @@ async function submitEdit(raw,source='text'){
    providerMs=Math.round(performance.now()-started);
   }
   if(controller.signal.aborted||mode!==chosen)return false;
+  if(revision!==editRevision){tell('You changed the studio while the composer was thinking. Nothing was overwritten. Try the request again.');return false;}
   const projected=structuredClone(state);for(const x of staged)applyBatch(projected,x.actions,{running});
   const plan=decodePlan(raw,projected,text);
   if(!plan.ok){tell(plan.error,true);return false;}
   if(!plan.actions.length){tell(plan.summary);return false;}
   if(staged.length>=12){tell('Wait for the next bar before adding more edits.',true);return false;}
-  lastPlan=plan.summary;staged.push({actions:plan.actions,source:chosen==='helium'?'Helium':'on-device composer',started,providerMs});
-  if(running)tell(`Next bar: ${plan.summary}`);else flushEdits();return true;
+  const cue=nextCue(plan.actions);editRevision++;staged.push({actions:plan.actions,summary:plan.summary,source:chosen==='helium'?'Helium':'on-device composer',started,providerMs});
+  if(running)tell(`Next ${cue}: ${plan.summary}`);else flushEdits();return true;
  }catch(e){if(!controller.signal.aborted)tell(chosen==='helium'?e.message:'The browser model could not complete this edit. The groove is still playing.',true);return false;}
  finally{if(job===controller)job=null;}
 }
@@ -92,18 +98,18 @@ let capture=null,micEpoch=0,opening=null;
 const speechOptions={langs:['en-US'],processLocally:true};
 function updateMic(){
  const live=capture?.mode==='live'||opening==='live', manual=capture?.mode==='manual'||opening==='manual', auto=capture?.mode==='auto'||opening==='auto';
- $('voice').textContent=live?'Turn mic off':'Listen: talk or hum';$('voice').setAttribute('aria-pressed',String(live));$('voice').disabled=!!(manual||auto);
+ $('voice').textContent=live?(opening?'Cancel mic setup':'Turn mic off'):'Listen: talk or hum';$('voice').setAttribute('aria-pressed',String(live));$('voice').disabled=!!(manual||auto);
  $('hum').textContent=manual?(capture?'Finish hum':'Cancel mic'):'Hum manually';$('hum').setAttribute('aria-pressed',String(manual));$('hum').disabled=!!(live||auto);$('auto-hum').textContent=auto?'Turn mic off':'Hands-free hum';$('auto-hum').setAttribute('aria-pressed',String(auto));$('auto-hum').disabled=!!(live||manual);
 }
 function placeHook(notes,source){if(notes.length)dispatch({type:'hook.replace',notes},source);else tell('No clear sustained notes found. Try humming steadily in headphones.',true);}
 function closeMic(finish=false,silent=false){
  micEpoch++;opening=null;const x=capture;capture=null;
- if(x){clearInterval(x.tick);clearTimeout(x.pending);x.speech?.abort();x.stream.getTracks().forEach(t=>t.stop());x.source.disconnect();x.an.disconnect();}
- updateMic();if(finish&&x?.mode==='manual')placeHook(extract(x.frames,state.bpm),'manual hum');else if(!silent)tell('Mic off.');
+ if(x){clearInterval(x.tick);clearTimeout(x.pending);clearTimeout(x.restart);x.speech?.abort();x.stream.getTracks().forEach(t=>t.stop());x.source.disconnect();x.an.disconnect();}
+ updateMic();if(finish&&x?.mode==='manual')placeHook(extract(x.frames,x.bpm),'manual hum');else if(!silent)tell('Mic off.');
 }
 async function enableVoice(){
  if(capture||opening){closeMic();return;}
- if(!Recognition||typeof Recognition.available!=='function'||!('processLocally' in Recognition.prototype)){tell('Private speech recognition is unavailable here. Use typed commands and Hum manually.',true);return;}
+ if(!Recognition||typeof Recognition.available!=='function'||!('processLocally' in Recognition.prototype)){tell('Private speech recognition is unavailable here. Type an edit, or use Hands-free hum.',true);return;}
  const epoch=++micEpoch;opening='live';updateMic();
  try{
   let availability=await Recognition.available(speechOptions);
@@ -113,13 +119,13 @@ async function enableVoice(){
    availability=(await Recognition.install(speechOptions))?'available':'unavailable';
   }
   if(micEpoch!==epoch)return;
-  if(availability!=='available'){closeMic(false,true);tell('No on-device English speech pack. Use text commands and Hum manually.',true);return;}
+  if(availability!=='available'){closeMic(false,true);tell('No on-device English speech pack. Type an edit, or use Hands-free hum.',true);return;}
   openMic('live',epoch);
  }catch{if(micEpoch===epoch){closeMic(false,true);tell('On-device speech setup failed. Text commands and Hum manually still work.',true);}}
 }
-async function openMic(mode,epoch=++micEpoch){
+async function openMic(captureMode,epoch=++micEpoch){
  if(!navigator.mediaDevices?.getUserMedia||!audioType){closeMic(false,true);tell('Microphone needs a supported browser on a secure page. Type edits instead.',true);return;}
- opening=mode;updateMic();let stream;
+ opening=captureMode;updateMic();let stream;
  try{
   ac=ac||new audioType();await ac.resume();if(micEpoch!==epoch)return;
   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
@@ -127,25 +133,34 @@ async function openMic(mode,epoch=++micEpoch){
   const track=stream.getAudioTracks()[0];if(!track||!stream.active)throw Error('inactive');
   const source=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=2048;source.connect(an);
   const data=new Float32Array(an.fftSize),start=performance.now(),tracker=phraseTracker();
-  const x={mode,stream,source,an,frames:[],heardAt:-Infinity};capture=x;opening=null;updateMic();
+  const x={mode:captureMode,stream,source,an,frames:[],heardAt:-Infinity,bpm:state.bpm};capture=x;opening=null;updateMic();
   track.addEventListener('ended',()=>{if(capture===x){closeMic(false,true);tell('Microphone disconnected. Use text or reconnect it.',true);}});
-  if(mode==='live'){
-   const rec=new Recognition();x.speech=rec;rec.lang='en-US';rec.processLocally=true;rec.continuous=true;rec.interimResults=false;
-   rec.onresult=e=>{if(capture!==x)return;for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){const result=e.results[i][0],words=result.transcript;if(mode==='direct'){if(command(words,'on-device speech',true)){x.heardAt=(performance.now()-start)/1000;clearTimeout(x.pending);}}else if(words.trim().split(/\s+/).length>=2&&(result.confidence??1)>=.5){x.heardAt=(performance.now()-start)/1000;clearTimeout(x.pending);void submitEdit(words,'on-device speech');}}};
-   rec.onerror=e=>{if(capture===x&&e.error!=='aborted'&&e.error!=='no-speech'){closeMic(false,true);tell('On-device speech stopped. Use typed commands or Hum manually.',true);}};
-   rec.onend=()=>{if(capture===x){try{rec.start(track);}catch{closeMic(false,true);tell('Speech ended. Start listening again, or use text.',true);}}};
-   rec.start(track);
+  if(captureMode==='live'){
+   const rec=new Recognition(), finals=finalTranscriptTracker();let started=performance.now(),shortEnds=0;
+   const begin=()=>{started=performance.now();finals.reset();rec.start(track);};
+   x.speech=rec;rec.lang='en-US';rec.processLocally=true;rec.continuous=true;rec.interimResults=false;
+   rec.onresult=e=>{if(capture!==x)return;for(const result of finals.read(e)){
+    const words=result.transcript;
+    if(mode==='direct'||interpret(words)?.transport){if(command(words,'on-device speech',true)){x.heardAt=(performance.now()-start)/1000;clearTimeout(x.pending);}}
+    else if(words.trim().split(/\s+/).length>=2&&(result.confidence??1)>=.5){x.heardAt=(performance.now()-start)/1000;clearTimeout(x.pending);void submitEdit(words,'on-device speech');}
+   }};
+   rec.onerror=e=>{if(capture===x&&e.error!=='aborted'&&e.error!=='no-speech'){closeMic(false,true);tell('On-device speech stopped. Type an edit, or use Hands-free hum.',true);}};
+   rec.onend=()=>{if(capture!==x)return;shortEnds=performance.now()-started<750?shortEnds+1:0;
+    if(shortEnds>=2){closeMic(false,true);tell('Speech could not stay active. Type an edit, or use Hands-free hum.',true);return;}
+    x.restart=setTimeout(()=>{if(capture!==x)return;try{begin();}catch{closeMic(false,true);tell('Speech ended. Start listening again, or use text.',true);}},250);
+   };
+   begin();
   }
   x.tick=setInterval(()=>{
-   an.getFloatTimeDomainData(data);const t=(performance.now()-start)/1000,n=pitch(data,ac.sampleRate);
-   if(mode==='manual'){x.frames.push({t,n});if(t>10.5)closeMic(true);return;}
+   an.getFloatTimeDomainData(data);const t=(performance.now()-start)/1000,rms=Math.sqrt(data.reduce((sum,v)=>sum+v*v,0)/data.length),n=rms>=.012?pitch(data,ac.sampleRate):null;
+   if(captureMode==='manual'){x.frames.push({t,n});if(t>10.5)closeMic(true);return;}
    if(t>600){closeMic(false,true);tell('Mic switched off after 10 minutes. Start listening again to continue.');return;}
-   const rms=Math.sqrt(data.reduce((sum,v)=>sum+v*v,0)/data.length), frames=tracker.push({t,n,active:rms>=.014});
+   const frames=tracker.push({t,n,active:rms>=.014,bpm:state.bpm});
    if(!frames)return;
-   const notes=classifyPhrase(frames,state.bpm);
-   if(notes.length&&x.heardAt<frames[0].t-.25){clearTimeout(x.pending);x.pending=setTimeout(()=>{if(capture===x)placeHook(notes,'hands-free hum');},1250);}
+   const notes=classifyPhrase(frames,frames[0].bpm);
+   if(notes.length&&x.heardAt<frames[0].t-.25){clearTimeout(x.pending);x.pending=setTimeout(()=>{if(capture===x)placeHook(notes,'hands-free hum');},captureMode==='live'?1250:0);}
   },45);
-  tell(mode==='live'?'Mic on, processed on this device. Speak an edit or hum, then leave a short pause.':mode==='auto'?'Hum a steady phrase and pause. This mode does not listen for speech edits.':'Hum now, then tap Finish hum. Mic audio stays on this device.');
+  tell(captureMode==='live'?'Mic on, processed on this device. Speak an edit or hum, then leave a short pause.':captureMode==='auto'?'Hum a steady phrase and pause. This mode does not listen for speech edits.':'Hum now, then tap Finish hum. Mic audio stays on this device.');
  }catch{stream?.getTracks().forEach(t=>t.stop());if(micEpoch===epoch){closeMic(false,true);tell('Could not start the mic or on-device recognition. Try text commands or allow the mic.',true);}}
 }
 $('voice').onclick=enableVoice;
@@ -156,7 +171,7 @@ const can=$('visual'),ctx=can.getContext('2d'),reduce=matchMedia('(prefers-reduc
 function draw(){if(!ctx)return;const r=can.getBoundingClientRect(),d=Math.min(2,devicePixelRatio),w=Math.max(1,r.width),h=Math.max(1,r.height);if(can.width!==Math.round(w*d)||can.height!==Math.round(h*d)){can.width=Math.round(w*d);can.height=Math.round(h*d);}ctx.setTransform(d,0,0,d,0,0);
  if(running&&ac){while(queue.length&&queue[0].t<=ac.currentTime){const hit=queue.shift();displayStep=hit.i;visualStep=hit.seq;lastGridTime=hit.t;if(hit.i%4===0)recentKick=ac.currentTime;}$('position').dataset.step=String(visualStep);$('position').dataset.recoveries=String(recoveryCount);$('position').dataset.lastGapMs=String(lastGapMs);$('position').textContent=String(1+Math.floor(displayStep/16)).padStart(2,'0')+' · '+String(1+Math.floor(displayStep%16/4)).padStart(2,'0');pulse=Math.exp(-8*(ac.currentTime-recentKick));}else pulse*=.95;
  const moving=!reduce.matches&&running,phase=moving?(visualStep+Math.min(1,Math.max(0,(ac.currentTime-lastGridTime)*state.bpm/15)))/4:0;
- const key=JSON.stringify([w,h,state.scene,state.palette,state.visualStyle]);if(moving||key!==visualKey){drawScene(ctx,w,h,state,phase,moving?pulse:0);visualKey=key;}requestAnimationFrame(draw);
+ const key=JSON.stringify([w,h,state.scene,state.palette,state.visualStyle,state.density]);if(moving||key!==visualKey){drawScene(ctx,w,h,state,phase,moving?pulse:0);visualKey=key;}requestAnimationFrame(draw);
 }
 addEventListener('pagehide',()=>{job?.abort();model?.destroy();model=null;closeMic(false,true);if(running)stop();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(capture||opening))closeMic(false,true);});

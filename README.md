@@ -37,6 +37,8 @@ GitHub Actions runs `npm test` and stages the static app on pull requests. When 
 
 ## Build the missing parts
 
+[Release evidence and update rules: 21 loops across three personas](RELEASE_GATE.md).
+
 | Area | Working now | Still to build |
 |---|---|---|
 | Music and timing | Web Audio, next-bar edits, original model-generated scores via the action contract, timed hummed hooks, WAV export | More instruments, arrangement forms, and production controls |
