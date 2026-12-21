@@ -66,9 +66,9 @@ Interview me as the contributor to Antigravity Disco Starter. First read README.
 
 ### Send the contribution back
 
-1. On GitHub, fork [this repository](https://github.com/andrewsuther/antigravity-disco-starter). On your fork, use **Code** to copy the clone URL. In Terminal run `git clone YOUR_FORK_URL`, then `cd antigravity-disco-starter` and `git switch -c feat/disco-contribution`. Replace `YOUR_FORK_URL` with the actual copied URL.
+1. On GitHub, fork [this repository](https://github.com/andrewsuther/antigravity-disco-starter). On your fork, use **Code** to copy the clone URL. In Terminal run `git clone YOUR_FORK_URL effervescence`, then `cd effervescence` and `git switch -c feat/disco-contribution`. Replace `YOUR_FORK_URL` with the actual copied URL.
 2. Run the interview in that clone. Implement the chosen change, keep the contribution pack free of private interview notes, and run `npm test` plus the agreed manual check. Review `git diff` before staging. Commit your changed files, then run `git push -u origin HEAD` to publish the branch on **your fork**, not the original repo.
-3. On GitHub, open a pull request from your fork's feature branch into `andrewsuther/antigravity-disco-starter:main`. Paste the prepared PR body with setup steps, what changed, exact validation, limitations, and what is still open. The maintainer reviews and merges; no collaborator access is needed to propose a change from a fork.
+3. On GitHub, open a pull request from your fork's feature branch into `andrewsuther/effervescence:main`. Paste the prepared PR body with setup steps, what changed, exact validation, limitations, and what is still open. The maintainer reviews and merges; no collaborator access is needed to propose a change from a fork.
 
 ## Verification
 
