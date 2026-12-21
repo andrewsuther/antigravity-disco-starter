@@ -21,6 +21,10 @@ Listen for the spoken arrangement changes and the sung notes that become a synth
 
 [Prompting framework](PROMPTING.md) · [Creator use-case and coverage map](CREATOR_COVERAGE.md) · [Performance controls and optional free-tier Gemini Helium setup](PERFORMANCE.md), including manual instructions and a coding-agent prompt. The public app needs no shared key. Eligible desktop Chrome users can also opt into an on-device composer. Neither a Chrome model nor a physical microphone is guaranteed on every device.
 
+## Project history and design notes
+
+[Timestamped history](PROJECT_HISTORY.md) · [Demo requirements](DEMO_REQUIREMENTS.md) · [Technical reconstruction](DEMO_RECONSTRUCTION.md) · [Musical intent catalog](MUSICAL_INTENT.md) · [Director architecture](DIRECTOR_ARCHITECTURE.md) · [Listening vocabulary](VOCABULARY_CATALOG.md)
+
 ## Local Development
 
 With Node.js 20 or newer, open **Terminal** and run:
