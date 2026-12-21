@@ -29,7 +29,7 @@ jobs:
       - name: Package the static app
         run: |
           mkdir -p _site
-          cp index.html studio.css main.mjs actions.mjs chords.mjs pitch.mjs sound.mjs wav.mjs _site/
+          cp index.html studio.css main.mjs actions.mjs chords.mjs pitch.mjs sound.mjs wav.mjs performance.mjs phrasing.mjs scene.mjs composer.mjs _site/
       - name: Upload the Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
