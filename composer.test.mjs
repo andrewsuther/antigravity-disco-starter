@@ -6,7 +6,7 @@ import {decodePlan,requestText} from './composer.mjs';
 import {applyBatch} from './performance.mjs';
 import {heliumBridge} from './model-bridge.mjs';
 
-const json=(edits,summary='New take.')=>JSON.stringify({summary,edits});
+const json=(edits,summary='New take.')=>JSON.stringify({outcome:edits.length?'ready':'clarify',summary,edits});
 test('model can propose original harmony, timed score and custom scene in one safe edit',()=>{
  const state=createState();const plan=decodePlan(json([
   {op:'harmony',a:[50,53,57,60],b:[55,58,62,65],c:[53,57,60,64],d:[57,60,64,67]},
