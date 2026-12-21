@@ -12,10 +12,38 @@ let target=null,staged=[],mode="direct",model=null,job=null,lastPlan="",initiali
 let recoveryCount=0,lastGapMs=0,visualKey="",editRevision=0;
 let ac, master, noise, running=false, timer, step=0, next=0, queue=[], displayStep=0, visualStep=0, lastGridTime=0, pulse=0, recentKick=-1, session=0;
 const audioType=window.AudioContext||window.webkitAudioContext;
-function tell(s,error=false){const el=$('status');el.textContent=s;el.toggleAttribute('data-error',error);}
-function schedule(){if(!running)return;if(next<ac.currentTime-.12){recoveryCount++;lastGapMs=Math.round((ac.currentTime-next)*1000);next=ac.currentTime+.025;}while(next<ac.currentTime+.10){if(staged.length&&step%4===0)flushEdits(step%16!==0);if(step%64===0&&state.pending){commitPendingHook(state);sync();}const seq=step++,i=seq%64;arrangement(ac,master,noise,next,i,state);queue.push({t:next,i,seq});next+=60/state.bpm/4;}}
-async function play(){if(running)return;if(!audioType){tell('This browser does not support browser audio.',true);return;}const request=++session;try{ac=ac||new audioType();await ac.resume();if(request!==session)return;master=route(ac);noise=noise||makeNoise(ac);running=true;step=0;queue=[];next=ac.currentTime+.05;schedule();timer=setInterval(schedule,22);sync();tell('Groove playing. Try “add tambourine” or “make the keys an organ”.');}catch{tell('Could not start audio. Try Play groove in desktop Chrome.',true)}}
-function stop(){session++;clearInterval(timer);if(master&&ac)master.gain.setTargetAtTime(.0001,ac.currentTime,.02);running=false;queue=[];flushEdits();sync();tell('Groove paused. Your changes are still here.');}
+function tell(s,error=false){const el=$('status');el.textContent=s;el.toggleAttribute('data-error',error);el.removeAttribute('data-audio-recovery');}
+let micRouting=false,recoveryTimer,noticeTimer,retried=false;
+function audioMode(type){try{if(navigator.audioSession&&navigator.audioSession.type!==type)navigator.audioSession.type=type;}catch{/* browser has no writable Audio Session API */}}
+function audioContext(){
+ if(!ac){ac=new audioType();const current=ac;current.addEventListener('statechange',()=>{
+  if(ac!==current||!running)return;
+  if(current.state==='running'){retried=false;clearTimeout(recoveryTimer);clearTimeout(noticeTimer);if($('status').hasAttribute('data-audio-recovery'))tell(state.pending?'Audio resumed. Your hook is still queued for the next four-bar loop.':'Audio resumed. Your groove is still here.');}
+  else recoverIfNeeded();
+  sync();
+ });}
+ return ac;
+}
+function recoverIfNeeded({gesture=false}={}){
+ if(!running||!ac||ac.state==='running'||document.hidden)return;
+ if(ac.state==='closed'){tell('The browser closed the audio output. Reload the studio to play again.',true);return;}
+ if(retried&&!gesture)return;retried=true;clearTimeout(recoveryTimer);clearTimeout(noticeTimer);
+ const attempt=()=>{if(!running||ac.state==='running'||document.hidden)return;
+  audioMode(micRouting?'play-and-record':'playback');
+  try{void ac.resume().catch(()=>{});}catch{} // Some mobile browsers require a fresh gesture.
+  noticeTimer=setTimeout(()=>{if(running&&ac.state!=='running'&&!document.hidden){tell('Audio is paused. Tap Resume audio to continue without losing your groove or queued hook.',true);$('status').setAttribute('data-audio-recovery','');}},550);
+ };
+ if(gesture)attempt();else recoveryTimer=setTimeout(attempt,65);
+}
+function afterMic(){
+ if(capture||opening)return;
+ micRouting=false;audioMode(running?'playback':'auto');
+ if(running){sync();recoverIfNeeded();}
+}
+
+function schedule(){if(!running||ac.state!=='running')return;if(next<ac.currentTime-.12){recoveryCount++;lastGapMs=Math.round((ac.currentTime-next)*1000);next=ac.currentTime+.025;}while(next<ac.currentTime+.10){if(staged.length&&step%4===0)flushEdits(step%16!==0);if(step%64===0&&state.pending){commitPendingHook(state);sync();}const seq=step++,i=seq%64;arrangement(ac,master,noise,next,i,state);queue.push({t:next,i,seq});next+=60/state.bpm/4;}}
+async function play(){if(running){recoverIfNeeded({gesture:true});return;}if(!audioType){tell('This browser does not support browser audio.',true);return;}const request=++session;try{audioMode(micRouting?'play-and-record':'playback');audioContext();await ac.resume();if(request!==session)return;master=route(ac);noise=noise||makeNoise(ac);running=true;step=0;queue=[];next=ac.currentTime+.05;schedule();timer=setInterval(schedule,22);sync();tell('Groove playing. Try “add tambourine” or “make the keys an organ”.');}catch{tell('Could not start audio. Try Play groove in desktop Chrome.',true)}}
+function stop(){session++;clearInterval(timer);clearTimeout(recoveryTimer);clearTimeout(noticeTimer);retried=false;if(master&&ac)master.gain.setTargetAtTime(.0001,ac.currentTime,.02);running=false;queue=[];if(!micRouting)audioMode('auto');flushEdits();sync();tell('Groove paused. Your changes are still here.');}
 // A future adapter receives this function as a callback, not access to the DOM or audio clock.
 function dispatch(candidate, source='controls') {
   const result=applyAction(state,candidate,{running});
@@ -42,10 +70,10 @@ function command(raw,source='text',quiet=false){
  if(running)tell(`Queued for the next ${cue}: ${check.message}`);else flushEdits();return true;
 }
 function setLayer(layer,enabled,source){return dispatch({type:'layer.set',layer,enabled},source);}
-function sync(){for(const k of Object.keys(spec))$('layer-'+k).setAttribute('aria-pressed',String(state.enabled[k]));$('tempo').value=state.bpm;const custom=$('scene-custom');custom.value=String(state.density);custom.hidden=[.5,1,1.5].includes(state.density);custom.textContent=`Custom (${Math.round(state.density*100)}%)`;$('scene-detail').value=String(state.density);$('patches').textContent=state.keys+' keys · '+state.bass+' bass · '+(state.pending?state.pending.length+' hook notes queued':state.hook.length?state.hook.length+' hook notes':state.lead+' hook synth');$('chord').textContent=state.voicings?'CUSTOM HARMONY':state.prog.join(' / ');$('scene').textContent=state.scene.toUpperCase();$('visual').setAttribute('aria-label',`${state.scene} three-dimensional scene`);$('meter').textContent=running?'LIVE · '+state.bpm+' BPM':'READY';$('play').textContent=running?'Pause groove':'Play groove';$('play').setAttribute('aria-pressed',String(running));}
+function sync(){for(const k of Object.keys(spec))$('layer-'+k).setAttribute('aria-pressed',String(state.enabled[k]));$('tempo').value=state.bpm;const custom=$('scene-custom');custom.value=String(state.density);custom.hidden=[.5,1,1.5].includes(state.density);custom.textContent=`Custom (${Math.round(state.density*100)}%)`;$('scene-detail').value=String(state.density);$('patches').textContent=state.keys+' keys · '+state.bass+' bass · '+(state.pending?state.pending.length+' hook notes queued':state.hook.length?state.hook.length+' hook notes':state.lead+' hook synth');$('chord').textContent=state.voicings?'CUSTOM HARMONY':state.prog.join(' / ');$('scene').textContent=state.scene.toUpperCase();$('visual').setAttribute('aria-label',`${state.scene} three-dimensional scene`);const interrupted=running&&ac?.state!=='running';$('meter').textContent=interrupted?'AUDIO PAUSED':running?'LIVE · '+state.bpm+' BPM':'READY';$('play').textContent=interrupted?'Resume audio':running?'Pause groove':'Play groove';$('play').setAttribute('aria-pressed',String(running&&!interrupted));}
 for(const [k, label] of Object.entries(spec)){const el=document.createElement('button');el.textContent=label;el.id='layer-'+k;el.addEventListener('click',()=>setLayer(k,!state.enabled[k]));$('layers').append(el)}
 for(const s of ['Darker chords, keep the bass','Make them an organ','Stadium sunset','Orbit ice','Tunnel neon','Add tambourine']){const el=document.createElement('button');el.textContent=s;el.addEventListener('click',()=>command(s));$('examples').append(el);}
-$('play').onclick=()=>running?stop():play();$('tempo').onchange=()=>{const n=Number($('tempo').value);if(n>=65&&n<=170){tempo(n);tell('Tempo set to '+state.bpm+' BPM.')}else{sync();tell('Pick a tempo from 65 to 170 BPM.',true);}};
+$('play').onclick=()=>running&&ac?.state==='running'?stop():play();$('tempo').onchange=()=>{const n=Number($('tempo').value);if(n>=65&&n<=170){tempo(n);tell('Tempo set to '+state.bpm+' BPM.')}else{sync();tell('Pick a tempo from 65 to 170 BPM.',true);}};
 $('scene-detail').onchange=()=>dispatch({type:'visual.density',density:Number($('scene-detail').value)});
 $('command').onsubmit=e=>{e.preventDefault();submitEdit($('request').value);};
 const browserOptions={expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]};
@@ -104,7 +132,8 @@ function updateMic(){
 function placeHook(notes,source){if(notes.length)dispatch({type:'hook.replace',notes},source);else tell('No clear sustained notes found. Try humming steadily in headphones.',true);}
 function closeMic(finish=false,silent=false){
  micEpoch++;opening=null;const x=capture;capture=null;
- if(x){clearInterval(x.tick);clearTimeout(x.pending);clearTimeout(x.restart);x.speech?.abort();x.stream.getTracks().forEach(t=>t.stop());x.source.disconnect();x.an.disconnect();}
+ if(x){clearInterval(x.tick);clearTimeout(x.pending);clearTimeout(x.restart);try{x.speech?.abort();}catch{}x.stream.getTracks().forEach(t=>t.stop());x.source.disconnect();x.an.disconnect();}
+ afterMic();
  updateMic();if(finish&&x?.mode==='manual')placeHook(extract(x.frames,x.bpm),'manual hum');else if(!silent)tell('Mic off.');
 }
 async function enableVoice(){
@@ -127,10 +156,12 @@ async function openMic(captureMode,epoch=++micEpoch){
  if(!navigator.mediaDevices?.getUserMedia||!audioType){closeMic(false,true);tell('Microphone needs a supported browser on a secure page. Type edits instead.',true);return;}
  opening=captureMode;updateMic();let stream;
  try{
-  ac=ac||new audioType();await ac.resume();if(micEpoch!==epoch)return;
+  micRouting=true;audioMode('play-and-record');audioContext();
+  if(!running)await ac.resume();
+  if(micEpoch!==epoch)return;
   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
-  if(micEpoch!==epoch){stream.getTracks().forEach(t=>t.stop());return;}
-  const track=stream.getAudioTracks()[0];if(!track||!stream.active)throw Error('inactive');
+  if(micEpoch!==epoch){stream.getTracks().forEach(t=>t.stop());afterMic();return;}
+  const track=stream.getAudioTracks()[0];if(!track||!stream.active)throw Error('inactive');if(running)recoverIfNeeded();
   const source=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=2048;source.connect(an);
   const data=new Float32Array(an.fftSize),start=performance.now(),tracker=phraseTracker();
   const x={mode:captureMode,stream,source,an,frames:[],heardAt:-Infinity,bpm:state.bpm};capture=x;opening=null;updateMic();
@@ -173,6 +204,6 @@ function draw(){if(!ctx)return;const r=can.getBoundingClientRect(),d=Math.min(2,
  const moving=!reduce.matches&&running,phase=moving?(visualStep+Math.min(1,Math.max(0,(ac.currentTime-lastGridTime)*state.bpm/15)))/4:0;
  const key=JSON.stringify([w,h,state.scene,state.palette,state.visualStyle,state.density]);if(moving||key!==visualKey){drawScene(ctx,w,h,state,phase,moving?pulse:0);visualKey=key;}requestAnimationFrame(draw);
 }
-addEventListener('pagehide',()=>{job?.abort();model?.destroy();model=null;closeMic(false,true);if(running)stop();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&(capture||opening))closeMic(false,true);});
+addEventListener('pagehide',()=>{job?.abort();model?.destroy();model=null;if(running)stop();closeMic(false,true);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(capture||opening)closeMic(false,true);}else{retried=false;recoverIfNeeded();}});
 sync();updateMic();tell('Ready at 122 BPM. Play the groove, then try Darker chords or Stadium sunset.');requestAnimationFrame(draw);

@@ -48,3 +48,8 @@ December 21, 2026. Seven loops per persona, against the performance candidate ba
 ## What remains gated
 
 Supported-device native speech and physical singing, real Nano/Helium output quality and latency, and the final two-minute/device performance gate. The optional Antigravity coding/Voice workflow still isn't a verified runtime mic feed; it requires a user's local installation/account, is not necessary for this public app, and was not enrolled here. WebGL and source hot-reload are not implemented; 3D data edits work on the existing clock and the measured Canvas run did not justify either extra path. A licensed/user-approved real performance recording wasn't made. The public baseline remains separate from this draft.
+
+
+## Hum playback correction
+
+After a live report of the groove cutting out at Hum, the ordinary capture flow was tested again on the deployed baseline and feature candidate in Chromium. Both passed with synthetic audio until a browser audio-context interruption was injected at Finish hum. Then both froze the audio clock while still showing Pause groove. The correction keeps one sequencer and audio clock, declares playback/capture routing where the Audio Session API is available, resumes interrupted output, and offers a visible **Resume audio** gesture if the browser refuses automatic recovery. With the correction, normal capture and injected interruptions at capture start and release recovered without dropping the queued notes. The user's physical device, speaker routing, and exact cause were not established. See [the Audio Session API reference](https://developer.mozilla.org/en-US/docs/Web/API/Audio_Session_API) and [Web Audio context state](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/state).
