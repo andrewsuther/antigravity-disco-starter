@@ -1,3 +1,4 @@
+import {vocabularyControls} from './vocabulary.mjs';
 import { CH } from './chords.mjs';
 
 const layers = {drums:'Drums',bass:'Bass',keys:'Keys',perc:'Tambourine',melody:'Hook',vocal:'Vocal take'};
@@ -11,7 +12,7 @@ const shape = (x,...keys) => Object.keys(x).length===keys.length && keys.every(k
 const record = value => value !== null && typeof value==='object' && !Array.isArray(value);
 
 export const defaultDrums = Object.freeze({kick:Object.freeze([0,4,8,12]),snare:Object.freeze([4,12]),hat:Object.freeze([0,2,4,6,8,10,12,14])});
-export const createState = () => ({bpm:122,swing:50,drumPattern:structuredClone(defaultDrums),hasVocal:false,vocalTone:'natural',prog:['Dm7','F'],keys:'electric piano',bass:'octave',lead:'pluck',palette:'neon',scene:'tunnel',density:1,cameraMotion:1,mix:{drums:100,bass:100,keys:100,perc:100,melody:100,vocal:100},tone:'neutral',voicings:null,visualStyle:null,enabled:{drums:true,bass:true,keys:true,perc:false,melody:false,vocal:false},hook:[],pending:null});
+export const createState = () => ({bpm:122,swing:50,drumPattern:structuredClone(defaultDrums),hasVocal:false,vocalTone:'natural',vocab:{},prog:['Dm7','F'],keys:'electric piano',bass:'octave',lead:'pluck',palette:'neon',scene:'tunnel',density:1,cameraMotion:1,mix:{drums:100,bass:100,keys:100,perc:100,melody:100,vocal:100},tone:'neutral',voicings:null,visualStyle:null,enabled:{drums:true,bass:true,keys:true,perc:false,melody:false,vocal:false},hook:[],pending:null});
 
 export function commitPendingHook(state){
   if (!state.pending) return false;
@@ -23,6 +24,11 @@ export function commitPendingHook(state){
 export function applyAction(state, action, {running=false}={}) {
   if (!record(action) || !Object.hasOwn(action,'type')) return fail('Expected a studio action.');
   switch(action.type){
+    case 'vocab.set': {
+      const d=own(vocabularyControls,action.field)&&vocabularyControls[action.field];
+      if(!shape(action,'type','field','value')||!d||!int(action.value,d.min,d.max))return fail('Invalid sound-word setting.');
+      state.vocab={...state.vocab,[action.field]:action.value};return done(`${action.field} adjusted.`);
+    }
     case 'tempo.set':
       if(!shape(action,'type','bpm') || !int(action.bpm,65,170)) return fail('Use a tempo from 65 to 170 BPM.');
       state.bpm=action.bpm;
