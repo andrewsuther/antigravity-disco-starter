@@ -1,3 +1,5 @@
+import {planVocabulary,suggestions} from './vocabulary.mjs';
+import {compareClips,renderVocabularyClip} from './vocabulary-audio.mjs';
 import { makeNoise, arrangement, route, gridSpan } from "./sound.mjs";
 import { pitch, extract } from "./pitch.mjs";
 import { wav } from "./wav.mjs";
@@ -47,11 +49,11 @@ function afterMic(){
 }
 
 function schedule(){if(!running||ac.state!=='running')return;if(next<ac.currentTime-.12){recoveryCount++;lastGapMs=Math.round((ac.currentTime-next)*1000);next=ac.currentTime+.025;}while(next<ac.currentTime+.10){if(staged.length&&step%4===0)flushEdits(step%16!==0);if(historyQueued&&step%historyQueued.steps===0){const {direction}=historyQueued;historyQueued=null;applyHistory(direction);}if(step%64===0&&state.pending){commitPendingHook(state);sync();if($('status').hasAttribute('data-vocal-queued'))tell('Your hook is playing with recorded vowel samples.');}const seq=step++,i=seq%64;arrangement(ac,master,noise,next,i,state,sampleBank,seq>=takeStartAt?take:null);const span=gridSpan(state.bpm,state.swing,i);queue.push({t:next,i,seq,span,kick:state.enabled.drums&&state.mix.drums>0&&state.drumPattern.kick.includes(i%16)});next+=span;}}
-async function play(){if(running){recoverIfNeeded({gesture:true});return;}if(!audioType){tell('This browser does not support browser audio.',true);return;}const request=++session;try{audioMode(micRouting?'play-and-record':'playback');audioContext();await ac.resume();if(request!==session)return;master=route(ac);noise=noise||makeNoise(ac);running=true;step=0;takeStartAt=0;queue=[];next=ac.currentTime+.05;schedule();timer=setInterval(schedule,22);sync();tell('Groove playing. Try “add tambourine” or “make the keys an organ”.');}catch{tell('Could not start audio. Try Play groove in desktop Chrome.',true)}}
-function stop(){session++;clearInterval(timer);clearTimeout(recoveryTimer);clearTimeout(noticeTimer);retried=false;if(master&&ac)master.gain.setTargetAtTime(.0001,ac.currentTime,.02);running=false;queue=[];if(!micRouting)audioMode('auto');flushEdits();if(historyQueued){const {direction}=historyQueued;historyQueued=null;applyHistory(direction);}sync();tell('Groove paused. Your changes are still here.');}
+async function play(){stopWordAudio();if(running){recoverIfNeeded({gesture:true});return;}if(!audioType){tell('This browser does not support browser audio.',true);return;}const request=++session;try{audioMode(micRouting?'play-and-record':'playback');audioContext();await ac.resume();if(request!==session)return;master=route(ac);noise=noise||makeNoise(ac);running=true;step=0;takeStartAt=0;queue=[];next=ac.currentTime+.05;schedule();timer=setInterval(schedule,22);sync();tell('Groove playing. Try “add tambourine” or “make the keys an organ”.');}catch{tell('Could not start audio. Try Play groove in desktop Chrome.',true)}}
+function stop(){stopWordAudio();session++;clearInterval(timer);clearTimeout(recoveryTimer);clearTimeout(noticeTimer);retried=false;if(master&&ac)master.gain.setTargetAtTime(.0001,ac.currentTime,.02);running=false;queue=[];if(!micRouting)audioMode('auto');flushEdits();if(historyQueued){const {direction}=historyQueued;historyQueued=null;applyHistory(direction);}sync();tell('Groove paused. Your changes are still here.');}
 // A future adapter receives this function as a callback, not access to the DOM or audio clock.
 function pushHistory(snapshot){past.push(snapshot);if(past.length>24)past.shift();future.length=0;}
-function applyHistory(direction){const from=direction==='undo'?past:future,to=direction==='undo'?future:past;const snapshot=from.pop();if(!snapshot){tell(`Nothing to ${direction}.`);sync();return;}to.push(structuredClone(state));Object.assign(state,snapshot);target=null;lastPlan='';editRevision++;dismissPartial();sync();tell(direction==='undo'?'Undid the last studio edit.':'Restored the last undone studio edit.');}
+function applyHistory(direction){wordMemory=[];lastWordMoves=[];const from=direction==='undo'?past:future,to=direction==='undo'?future:past;const snapshot=from.pop();if(!snapshot){tell(`Nothing to ${direction}.`);sync();return;}to.push(structuredClone(state));Object.assign(state,snapshot);target=null;lastPlan='';editRevision++;dismissPartial();sync();tell(direction==='undo'?'Undid the last studio edit.':'Restored the last undone studio edit.');}
 function requestHistory(direction){if(historyQueued){tell('Wait for the queued revision.');return false;}if(!(direction==='undo'?past.length||staged.length:future.length&&!staged.length)){tell(`Nothing to ${direction}.`);return false;}editRevision++;dismissPartial();if(running){const snapshot=(direction==='undo'?past:future).at(-1),mayChangeHook=staged.some(x=>x.actions.some(a=>a.type==='hook.replace'))||!!snapshot&&(JSON.stringify(snapshot.hook)!==JSON.stringify(state.hook)||JSON.stringify(snapshot.pending)!==JSON.stringify(state.pending));historyQueued={direction,steps:mayChangeHook?64:16};tell(`${direction==='undo'?'Undo':'Redo'} queued for the next ${mayChangeHook?'four-bar loop':'bar'}.`);sync();}else applyHistory(direction);return true;}
 function dispatch(candidate, source='controls') {
   if(historyQueued){tell('Wait for the queued revision before editing.');return {ok:false};}
@@ -67,7 +69,7 @@ function dispatch(candidate, source='controls') {
 function tempo(n, source='controls'){return dispatch({type:'tempo.set',bpm:n},source);}
 const visualOnly=actions=>actions.every(a=>a.type.startsWith('visual.'));
 const nextCue=actions=>visualOnly(actions)&&staged.every(x=>visualOnly(x.actions))?'beat':'bar';
-function flushEdits(visualCue=false){let count=staged.length;if(visualCue){const firstMusic=staged.findIndex(x=>!visualOnly(x.actions));if(firstMusic>=0)count=firstMusic;}if(!count)return;const pending=staged.splice(0,count);for(const {actions,source,started,providerMs,summary} of pending){const snapshot=structuredClone(state),result=applyBatch(state,actions,{running});if(result.ok){pushHistory(snapshot);if(summary)lastPlan=summary;const entry=document.createElement('li');entry.textContent=`${source}: ${result.message}`;if(started!==undefined){entry.dataset.requestMs=String(Math.round(performance.now()-started));if(providerMs!==undefined)entry.dataset.providerMs=String(providerMs);}$('events').prepend(entry);if($('events').children.length>6)$('events').lastElementChild.remove();}const vocal=result.ok&&actions.some(a=>a.type==='patch.set'&&a.patch==='vocal chop');tell(vocal?(state.pending?'Recorded vocal samples selected. Your captured hook joins at the next four-bar loop.':'Vocal chop is on. The melody uses recorded vowel samples, not a converted voice.'):(result.message||result.error),!result.ok);if(vocal&&state.pending)$('status').setAttribute('data-vocal-queued','');}sync();}
+function flushEdits(visualCue=false){let count=staged.length;if(visualCue){const firstMusic=staged.findIndex(x=>!visualOnly(x.actions));if(firstMusic>=0)count=firstMusic;}if(!count)return;const pending=staged.splice(0,count);for(const {actions,source,started,providerMs,summary} of pending){const snapshot=structuredClone(state),result=applyBatch(state,actions,{running});if(result.ok){pushHistory(snapshot);if(summary)lastPlan=summary;const entry=document.createElement('li');entry.textContent=`${source}: ${result.message}`;if(started!==undefined){entry.dataset.requestMs=String(Math.round(performance.now()-started));if(providerMs!==undefined)entry.dataset.providerMs=String(providerMs);}$('events').prepend(entry);if($('events').children.length>6)$('events').lastElementChild.remove();}const vocal=result.ok&&actions.some(a=>a.type==='patch.set'&&a.patch==='vocal chop');tell(vocal?(state.pending?'Recorded vocal samples selected. Your captured hook joins at the next four-bar loop.':'Vocal chop is on. The melody uses recorded vowel samples, not a converted voice.'):(source==='sound words'&&result.ok&&summary?summary:result.message||result.error),!result.ok);if(vocal&&state.pending)$('status').setAttribute('data-vocal-queued','');}sync();}
 function projectedStudio(){const future=structuredClone(state);for(const entry of staged)applyBatch(future,entry.actions,{running});return future;}
 function clearPartial(){partialOffer=null;$('apply-partial').hidden=true;}
 function offerPartial(plan,source,started,providerMs){
@@ -93,7 +95,7 @@ async function queueStudio(plan,source,{started,providerMs,serial=promptSerial}=
  return true;
 }
 function setLayer(layer,enabled,source){return dispatch({type:'layer.set',layer,enabled},source);}
-function sync(){ fillRhythmDraft();$('quick-edit').textContent=state.enabled.perc?'Mute tambourine':'Try tambourine';$('undo').disabled=!!historyQueued||!(past.length||staged.length);$('redo').disabled=!!historyQueued||!future.length||!!staged.length;$('layer-vocal').disabled=!take;$('discard-vocal').disabled=!take;$('vocal-take-status').textContent=take?`Vocal take ready · ${Math.min(take.buffer.duration,960/state.bpm).toFixed(1)} s in this loop`:'No vocal take yet.';$('rhythm-status').textContent=`${state.swing}% swing · `+Object.entries(state.drumPattern).map(([part,steps])=>`${part}: ${steps.map(n=>n+1).join(', ')||'off'}`).join(' · ');for(const k of Object.keys(spec))$('layer-'+k).setAttribute('aria-pressed',String(state.enabled[k]));$('tempo').value=state.bpm;const custom=$('scene-custom');custom.value=String(state.density);custom.hidden=[.5,1,1.5].includes(state.density);custom.textContent=`Custom (${Math.round(state.density*100)}%)`;$('scene-detail').value=String(state.density);$('patches').textContent=state.keys+' keys · '+state.bass+' bass · '+(state.pending?state.pending.length+' hook notes queued':state.hook.length?state.hook.length+' hook notes':state.lead+' hook synth')+(state.lead==='vocal chop'?' · recorded vocal chop':'');$('chord').textContent=state.voicings?'CUSTOM HARMONY':state.prog.join(' / ');$('scene').textContent=state.scene.toUpperCase();$('visual').setAttribute('aria-label',`${state.scene} three-dimensional scene`);const interrupted=running&&ac?.state!=='running';$('meter').textContent=interrupted?'AUDIO PAUSED':running?'LIVE · '+state.bpm+' BPM':'READY';$('play').textContent=interrupted?'Resume audio':running?'Pause groove':'Play groove';$('play').setAttribute('aria-pressed',String(running&&!interrupted));}
+function sync(){ syncWordUI();fillRhythmDraft();$('quick-edit').textContent=state.enabled.perc?'Mute tambourine':'Try tambourine';$('undo').disabled=!!historyQueued||!(past.length||staged.length);$('redo').disabled=!!historyQueued||!future.length||!!staged.length;$('layer-vocal').disabled=!take;$('discard-vocal').disabled=!take;$('vocal-take-status').textContent=take?`Vocal take ready · ${Math.min(take.buffer.duration,960/state.bpm).toFixed(1)} s in this loop`:'No vocal take yet.';$('rhythm-status').textContent=`${state.swing}% swing · `+Object.entries(state.drumPattern).map(([part,steps])=>`${part}: ${steps.map(n=>n+1).join(', ')||'off'}`).join(' · ');for(const k of Object.keys(spec))$('layer-'+k).setAttribute('aria-pressed',String(state.enabled[k]));$('tempo').value=state.bpm;const custom=$('scene-custom');custom.value=String(state.density);custom.hidden=[.5,1,1.5].includes(state.density);custom.textContent=`Custom (${Math.round(state.density*100)}%)`;$('scene-detail').value=String(state.density);$('patches').textContent=state.keys+' keys · '+state.bass+' bass · '+(state.pending?state.pending.length+' hook notes queued':state.hook.length?state.hook.length+' hook notes':state.lead+' hook synth')+(state.lead==='vocal chop'?' · recorded vocal chop':'');$('chord').textContent=state.voicings?'CUSTOM HARMONY':state.prog.join(' / ');$('scene').textContent=state.scene.toUpperCase();$('visual').setAttribute('aria-label',`${state.scene} three-dimensional scene`);const interrupted=running&&ac?.state!=='running';$('meter').textContent=interrupted?'AUDIO PAUSED':running?'LIVE · '+state.bpm+' BPM':'READY';$('play').textContent=interrupted?'Resume audio':running?'Pause groove':'Play groove';$('play').setAttribute('aria-pressed',String(running&&!interrupted));}
 for(const [k, label] of Object.entries(spec)){const el=document.createElement('button');el.textContent=label;el.id='layer-'+k;el.addEventListener('click',()=>setLayer(k,!state.enabled[k]));$('layers').append(el)}
 for(const s of ['Darker chords, keep the bass','Make them an organ','Stadium sunset','Orbit ice','Tunnel neon','Add tambourine']){const el=document.createElement('button');el.textContent=s;el.addEventListener('click',()=>void submitEdit(s,'shortcut'));$('examples').append(el);}
 $('play').onclick=()=>running&&ac?.state==='running'?stop():play();$('tempo').onchange=()=>{const n=Number($('tempo').value);if(n>=65&&n<=170){tempo(n);tell('Tempo set to '+state.bpm+' BPM.')}else{sync();tell('Pick a tempo from 65 to 170 BPM.',true);}};
@@ -129,6 +131,9 @@ $('apply-partial').onclick=()=>{const x=partialOffer;dismissPartial();if(!x||x.r
 async function submitEdit(raw,source='text',quiet=false){
  const text=raw.trim();if(!text)return false;
  const serial=++promptSerial;dismissPartial();
+ const word=getWordPlan(text);
+ if(word){job?.abort();job=null;return handleWord(word,serial);}
+ if(!/^(?:nice|good|great|perfect|love it|sounds good)[.!?]*$/i.test(text))clearWordPreview();
  const local=planPrompt(text,{state:projectedStudio(),target});
  if(local.kind==='transport'){local.transport==='play'?play():stop();return true;}
  if(local.kind==='export'){if(local.pack)void exportPack();else void exportWave(local.stem,local.exact);return true;}
@@ -158,6 +163,96 @@ async function submitEdit(raw,source='text',quiet=false){
  }catch(e){if(!controller.signal.aborted&&serial===promptSerial)tell(chosen==='helium'?e.message:'The browser model could not complete this edit. The groove is still playing.',true);return false;}
  finally{if(job===controller)job=null;}
 }
+let wordPreview=null,wordMemory=[],lastWordMoves=[],wordNode=null,wordGain=null,wordGeneration=0,wordChipKey=null;
+const getWordPlan=text=>{
+ const valid=wordPreview&&wordPreview.rev===editRevision&&!historyQueued;
+ const plainLess=/^(?:(?:ok(?:ay)?|good|great)[,.]? )?(?:a little |a bit )?less[.!?]*$/i.test(text.trim());
+ const history=plainLess?lastWordMoves:wordMemory;
+ const plan=planVocabulary(text,valid?wordPreview.draft:projectedStudio(),valid?wordPreview.plan.moves:history);
+ // Only a relative follow-up inherits a pending draft. A new request starts from the project.
+ if(valid&&plan?.kind==='preview'&&!plan.moves.some(x=>x.description.startsWith('I dialed back')))return planVocabulary(text,projectedStudio(),wordMemory);
+ return plan;
+};
+function stopWordAudio({handoff=false}={}){
+ const current=wordNode;if(!current)return;wordNode=null;
+ current.onended=null;try{current.stop();}catch{}current.disconnect();wordGain?.disconnect();wordGain=null;
+ if(!handoff&&running&&master&&ac)master.gain.setTargetAtTime(.72,ac.currentTime,.018);
+ for(const id of ['vocab-original','vocab-draft'])$(id).setAttribute('aria-pressed','false');
+ if(!handoff&&!running&&!micRouting)audioMode('auto');
+}
+function clearWordPreview(){wordGeneration++;stopWordAudio();wordPreview=null;$('vocab-preview').hidden=true;}
+function syncWordUI(){
+ if(wordPreview&&(wordPreview.rev!==editRevision||wordPreview.voice!==take?.buffer||historyQueued))clearWordPreview();
+ const words=suggestions(state),key=words.join();if(key===wordChipKey)return;wordChipKey=key;
+ $('vocab-help').textContent=words.length?'Tap a word to hear it on the same two bars. Keep only what you like.':'Turn on keys, drums or bass to hear a word on your groove.';
+ const box=$('vocab-chips');const previous=box.contains(document.activeElement)?document.activeElement.dataset.word:null;box.replaceChildren();
+ for(const word of words){const b=document.createElement('button');b.type='button';b.dataset.word=word;b.textContent=word[0].toUpperCase()+word.slice(1);b.setAttribute('aria-label',`${b.textContent}: hear the difference`);b.onclick=()=>void submitEdit(word,'sound word');box.append(b);}
+ if(previous)([...box.children].find(b=>b.dataset.word===previous)||box.firstElementChild||$('request')).focus();
+}
+function previewBlocked(){return opening||capture&&capture.mode!=='live';}
+async function hearWord(p,which,sequence=false,handoff=false){
+ if(!p||p!==wordPreview||p.rev!==editRevision||previewBlocked())return false;
+ stopWordAudio({handoff});
+ if(ac.state!=='running'){try{await ac.resume();}catch{return false;}}
+ if(p!==wordPreview||p.rev!==editRevision||ac.state!=='running'||previewBlocked())return false;
+ if(running&&master)master.gain.setTargetAtTime(.0001,ac.currentTime,.018);
+ else if(!micRouting)audioMode('playback');
+ const nextNode=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+.06;
+ g.gain.value=p.gains[which];nextNode.buffer=which==='draft'?p.draftAudio:p.original;nextNode.connect(g).connect(ac.destination);
+ wordNode=nextNode;wordGain=g;
+ $('vocab-original').setAttribute('aria-pressed',String(which==='original'));$('vocab-draft').setAttribute('aria-pressed',String(which==='draft'));
+ nextNode.onended=()=>{if(wordNode!==nextNode)return;if(sequence&&which==='original'&&!previewBlocked())void hearWord(p,'draft',false,true).then(ok=>{if(!ok&&wordNode===nextNode)stopWordAudio();else if(!ok&&!wordNode&&running&&master)master.gain.setTargetAtTime(.72,ac.currentTime,.018);});else stopWordAudio();};
+ nextNode.start(t);return true;
+}
+async function offerWord(plan,serial){
+ if(historyQueued||previewBlocked()){tell('Finish recording or the queued edit before comparing sounds. Nothing changed.');return false;}
+ const prior=wordPreview&&wordPreview.rev===editRevision?wordPreview:null;
+ const changed=plan.moves.find(x=>x.description.startsWith('I dialed back'));
+ if(prior&&changed){
+  const moves=prior.plan.moves.map(x=>x.field===changed.field?changed:x);
+  plan={...plan,moves,actions:moves.map(x=>({type:'vocab.set',field:x.field,value:x.value}))};
+ }
+ clearWordPreview();const rev=editRevision,generation=wordGeneration,base=projectedStudio(),draft=structuredClone(base),voice=take?.buffer;
+ if(base.pending){tell('Wait for the queued melody to begin, then compare sounds. Nothing changed.');return false;}
+ const checked=applyBatch(draft,plan.actions),Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+ if(!checked.ok||!Offline||!audioType){tell(checked.error||'This browser cannot make sound comparisons. Nothing changed.',true);return false;}
+ try{
+  if(!running&&!micRouting)audioMode('playback');
+  const ctx=audioContext();
+  // Ask for audio permission in the initiating gesture, before offline rendering.
+  if(ctx.state!=='running')void ctx.resume().catch(()=>{});
+  tell('Getting the same two bars ready to compare. Nothing changed.');
+  const [original,change]=await Promise.all([renderVocabularyClip(Offline,base,sampleBank,voice?{buffer:voice}:null),renderVocabularyClip(Offline,draft,sampleBank,voice?{buffer:voice}:null)]);
+  if(generation!==wordGeneration||serial!==promptSerial)return false;
+  if(rev!==editRevision||voice!==take?.buffer||historyQueued||previewBlocked()){tell('The studio changed before the comparison was ready. Try again.');return false;}
+  const gains=compareClips(original,change);
+  const p={rev,voice,plan,draft,original,draftAudio:change,gains};
+  wordPreview=p;$('vocab-description').textContent=`${plan.description} Preview only.`;$('vocab-preview').hidden=false;
+  tell('Compare the original and the change. Nothing changes until you keep it.');
+  if(ctx.state!=='running'||!await hearWord(p,'original',true))tell('Tap Hear original or Hear change to start audio. Nothing changed.');
+  return true;
+ }catch(e){if(serial===promptSerial&&generation===wordGeneration)tell(e.message?.startsWith('This comparison')||e.message?.startsWith('That change')?e.message:'Could not play a sound comparison. Nothing changed.',true);return false;}
+}
+async function keepWord(serial=++promptSerial){
+ const preview=wordPreview;if(!preview||preview.rev!==editRevision||preview.voice!==take?.buffer||historyQueued||previewBlocked()){tell('There is no current comparison to keep. Try a sound word first.');return false;}
+ const {plan}=preview;
+ // Keep the last effective move on each dimension only when the batch is accepted.
+ const ok=await queueStudio({...plan,summary:plan.description},'sound words',{serial});
+ if(ok){lastWordMoves=plan.moves;wordMemory=[...wordMemory.filter(x=>!plan.moves.some(y=>y.field===x.field)),...plan.moves];clearWordPreview();tell(running?`At the next bar: ${plan.description}`:plan.description);$('request').focus({preventScroll:true});}
+ return ok;
+}
+async function handleWord(word,serial){
+ if(word.kind==='keep')return keepWord(serial);
+ if(word.kind==='replay'){if(!await hearWord(wordPreview,word.which))tell('Try a sound word before replaying a comparison.');return true;}
+ if(word.kind!=='preview'){stopWordAudio();tell(`${word.reason} ${/nothing changed/i.test(word.reason)?'':'Nothing changed.'}`.trim());return false;}
+ return offerWord(word,serial);
+}
+$('quick-words').onclick=()=>{const first=$('vocab-chips').firstElementChild;$('vocabulary').scrollIntoView({block:'center',behavior:'instant'});(first||$('request')).focus({preventScroll:true});};
+$('vocab-original').onclick=()=>void hearWord(wordPreview,'original');
+$('vocab-draft').onclick=()=>void hearWord(wordPreview,'draft');
+$('vocab-keep').onclick=()=>void keepWord();
+$('vocab-less').onclick=()=>void submitEdit('a little less','sound words');
+$('vocab-dismiss').onclick=()=>{clearWordPreview();tell('Preview closed. Nothing changed.');($('vocab-chips').firstElementChild||$('request')).focus();};
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 let capture=null,micEpoch=0,opening=null;
 const speechOptions={langs:['en-US'],processLocally:true};
@@ -192,6 +287,7 @@ async function enableVoice(){
  }catch{if(micEpoch===epoch){closeMic(false,true);tell('On-device speech setup failed. Text commands and Hum manually still work.',true);}}
 }
 async function openMic(captureMode,epoch=++micEpoch){
+ stopWordAudio();
  if(!navigator.mediaDevices?.getUserMedia||!audioType){closeMic(false,true);tell('Microphone needs a supported browser on a secure page. Type edits instead.',true);return;}
  opening=captureMode;updateMic();let stream;
  try{
@@ -232,7 +328,7 @@ async function openMic(captureMode,epoch=++micEpoch){
    rec.onresult=e=>{if(capture!==x)return;for(const result of finals.read(e)){
     const words=result.transcript;
     const plan=planPrompt(words,{state:projectedStudio(),target});
-    if(plan.kind!=='unknown'||(mode!=='direct'&&words.trim().split(/\s+/).length>=2&&(result.confidence??1)>=.5)){
+    if(getWordPlan(words)||plan.kind!=='unknown'||(mode!=='direct'&&words.trim().split(/\s+/).length>=2&&(result.confidence??1)>=.5)){
      x.heardAt=(performance.now()-start)/1000;clearTimeout(x.pending);void submitEdit(words,'on-device speech',true);
     }
    }};

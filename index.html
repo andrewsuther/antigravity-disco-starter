@@ -9,7 +9,7 @@
 <div class="status-slot"><div id="status" class="status" role="status" aria-live="polite">Loading studio. If this message stays, open the app from a server rather than a downloaded file.</div></div>
 <div class="hero"><canvas id="visual" role="img" aria-label="Tunnel three-dimensional scene"></canvas><div class="hud" aria-hidden="true"><span id="meter">READY</span><span id="chord">Dm7 / F</span><span id="position">01 · 01</span><span id="scene">TUNNEL</span></div></div>
 <div class="transport"><button id="play" class="primary" aria-pressed="false">Play groove</button><button id="export" aria-describedby="export-note">Download 4-bar WAV</button><label for="tempo">BPM <input id="tempo" type="number" min="65" max="170" value="122" inputmode="numeric"></label></div>
-<div class="quick-start" aria-label="Quick studio controls"><button id="quick-edit" type="button">Try tambourine</button><button id="quick-type" type="button">Type a change</button><button id="quick-hum" type="button" aria-pressed="false">Hum a melody</button></div>
+<div class="quick-start" aria-label="Quick studio controls"><button id="quick-edit" type="button">Try tambourine</button><button id="quick-type" type="button">Type a change</button><button id="quick-hum" type="button" aria-pressed="false">Hum a melody</button><button id="quick-words" type="button">Hear sound words</button></div>
 <p id="export-note" class="transport-note">Exports four bars of the current groove, including any enabled vocal take, with room for the sound to ring out.</p>
 <label class="scene-detail" for="scene-detail">Scene detail <select id="scene-detail"><option value="0.5">Light</option><option value="1" selected>Standard</option><option value="1.5">Dense</option><option id="scene-custom" hidden>Custom</option></select></label>
 <div class="twocol">
@@ -22,6 +22,13 @@
 <p id="command-help">Describe what you want and what to keep. Direct controls handle studio edits; optional composers understand more wording.</p>
 <div class="examples" id="examples" aria-label="Try a command"></div>
 <form id="command" class="command"><label for="request" class="visually-hidden">Music command</label><input id="request" aria-describedby="command-help" placeholder="Darker chords, keep the bass" autocomplete="off"><button>Apply</button></form>
+<div id="vocabulary" class="vocabulary" aria-labelledby="vocab-heading">
+<h3 id="vocab-heading">Find the sound</h3><p id="vocab-help">Tap a word to hear it on the same two bars. Keep only what you like.</p>
+<div id="vocab-chips" class="vocab-row" aria-label="Words to try"></div>
+<div id="vocab-preview" hidden><p id="vocab-description" role="status"></p>
+<div class="vocab-row"><button id="vocab-original" type="button">Hear original</button><button id="vocab-draft" type="button">Hear change</button></div>
+<div class="vocab-row"><button id="vocab-keep" type="button" class="primary">Keep change</button><button id="vocab-less" type="button">A little less</button><button id="vocab-dismiss" type="button">Close preview</button></div></div>
+</div>
 <p id="partial-summary" class="fine" hidden></p><button type="button" id="apply-partial" hidden>Apply supported edits only</button>
 <div class="composer-controls">
 <button id="local-composer" hidden>Enable on-device composer</button>
